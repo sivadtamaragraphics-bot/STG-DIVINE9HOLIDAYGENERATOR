@@ -831,7 +831,9 @@ function characterLineupPrompt(s,r={}){
   return "INDIVIDUAL CHARACTER LINEUP — Show exactly "+roster.length+" distinct "+(roster.length===1?"person":"people")+
     " in one composition. Keep the slots in order unless a placement is specified. Do not print character numbers or labels. Individual choices apply only to the numbered person and override shared styling, not organization identity, hand-sign assignments, men’s appearance rules or letter visibility. Do not swap faces, outfits, colors, poses, shoes, accessories, art styles or gestures between people. Keep different selected art styles distinct, but unify the composition with balanced lighting and believable scale.\n"+rows.join("\n");
 }
+const NO_ORNAMENT_HOLIDAY="No holiday";
 const HOL = {
+  [NO_ORNAMENT_HOLIDAY]:["Year-round", "", "", ""],
   Christmas: [
     "Warm brass, frost white, cranberry accents",
     "Full-size Christmas tree|Snow-dusted Christmas tree|Snow-dusted evergreen branches|" +
@@ -1062,7 +1064,7 @@ function ornamentText(s){
   const msg=s.ornamentWords.trim();
   const occasion=s.holiday==="Custom"?(s.occasionOther.trim()||s.occasion):s.holiday;
   const letters=ornamentAllowsMainGreek(s)?orgMarks(s):"";
-  const greeting=HOLIDAY_WORDING[s.holiday]||"Happy "+occasion;
+  const greeting=s.holiday===NO_ORNAMENT_HOLIDAY?"":HOLIDAY_WORDING[s.holiday]||"Happy "+occasion;
   const fields=({
     "Greek letters only":[letters],
     "Holiday wording + Greek letters":[greeting,letters],
@@ -1085,6 +1087,8 @@ function validateOrnament(s,r={}){
       "Pick at least one motif under Ornament design.";
   }
   if(s.holiday==="Custom"&&s.occasion==="Custom"&&!s.occasionOther.trim())return "Enter your custom occasion.";
+  if(s.holiday===NO_ORNAMENT_HOLIDAY&&s.ornamentText.startsWith("Holiday wording"))
+    return "Choose a holiday or switch Main wording to Greek letters only.";
   if(s.ornamentText.startsWith("Personalized")&&!s.ornamentWords.trim())return "Enter the exact name, chapter, initials or phrase you want.";
   if(s.ornamentText!=="Founding year only"&&s.ornamentYear.trim()&&!/^\d{4}$/.test(s.ornamentYear.trim()))return "Enter a four-digit year or leave it blank.";
   if(ornamentNames(s).length>6)return "Use up to six personalization names so each stays readable.";
@@ -1113,6 +1117,7 @@ function validateOrnament(s,r={}){
 }
 function composeOrnament(s,r={}){
   const o=ORG[s.org], motifs=pairedMotifs(s,pickedValues(s,"motifs"));
+  const yearRound=s.holiday===NO_ORNAMENT_HOLIDAY;
   const figures=s.ornamentStyle==="Illustrated Character & Quote Disc";
   const signs=jointHandSigns(s,r,figures);
   const colors=(s.shade?[s.shade1,s.shade2]:o[4]).join(", ");
@@ -1167,7 +1172,7 @@ function composeOrnament(s,r={}){
         physicalFormatInstructions(s,false)+" "+productBackgroundInstructions(s):
         "Show only the finished ornament illustration with no cast shadow and true PNG alpha outside the silhouette. Fit the silhouette and all wording into the printable area. "+physicalFormatInstructions(s,false));
   const blocks=[
-    (withoutOrnament?"PRODUCT DESIGN INSPIRED BY AN ORNAMENT — "+style+". Take inspiration from ":"ORNAMENT DESIGN — "+style+". Create one original holiday ornament design: ")+appearance+". "+assetDirection,
+    (withoutOrnament?"PRODUCT DESIGN INSPIRED BY AN ORNAMENT — "+style+". Take inspiration from ":"ORNAMENT DESIGN — "+style+". Create one original "+(yearRound?"year-round":"holiday")+" ornament design: ")+appearance+". "+assetDirection,
     (multiOrg(s)?"ORGANIZATIONS — "+organizationBreakdown(s):
       "ORGANIZATION — "+o[0].replace(/\.$/,"")+". Core palette: "+o[3]+". Use identity swatches "+colors+
         " as the dominant design colors. Do not borrow graphics or colors from another organization.")+
@@ -1175,8 +1180,9 @@ function composeOrnament(s,r={}){
       (multiOrg(s)&&s.ornamentStyle==="Illustrated Character & Quote Disc"?
         " If showing member figures, give each selected organization its own adult representative: "+
         selectedOrgs(s).map(org=>org+" ("+(ORG[org][2]==="Sorority"?"Black woman":"Black man")+")").join(", ")+".":""),
-    "OCCASION — "+(s.holiday==="Custom"?(s.occasionOther.trim()||s.occasion):s.holiday)+
-      ". Adapt the ornament details to this occasion without adding words. "+(s.accents.trim()?"Requested accents: "+s.accents.trim()+".":""),
+    (yearRound?"OCCASION — No holiday theme. Keep it year-round; do not add seasonal wording or decorations unless explicitly selected. ":
+      "OCCASION — "+(s.holiday==="Custom"?(s.occasionOther.trim()||s.occasion):s.holiday)+
+      ". Adapt the ornament details to this occasion without adding words. ")+(s.accents.trim()?"Requested accents: "+s.accents.trim()+".":""),
     (text?"MAIN WORDING — Render only this main copy, case-sensitive, using the exact characters shown:\n"+text+
       (names.length&&s.ornamentStyle==="Winter Signpost Keepsake"?"\nPut each of the "+names.length+" supplied names, in order, on its own plank. Put other copy away from the planks.":""):
       "MAIN WORDING — No main headline, names, or dates. Do not add placeholder text.")+
@@ -1574,7 +1580,7 @@ const MOCK_SCENES={
 };
 const hasDecor = () => true;
 group("Quick",[
-  ["org","Organizations",()=>Object.keys(ORG)],["holiday","Holiday or occasion",()=>Object.keys(HOL)],
+  ["org","Organizations",()=>Object.keys(ORG)],["holiday","Holiday or occasion",s=>Object.keys(HOL).filter(h=>h!==NO_ORNAMENT_HOLIDAY||isOrnament(s))],
   ["mode","Design mode",()=>MODES],
   ["framing","Camera framing",()=>Object.keys(FRAME_RULES),"Automatic framing","select",hasCast],
   ["ratio","Format","1:1|4:5|9:16|4:3|3:2|16:9|US Letter|Custom|Auto",undefined,"select",s=>!isOrnament(s)],
@@ -1633,7 +1639,7 @@ group("Character styles",[
     s=>hasCast(s)&&s.style.includes("Custom")&&(!s.styleVariant||s.styleVariant==="Custom")]
 ]);
 group("Elements",[
-  ["decor","Holiday decorations",s=>split(HOL[s.holiday][1]),[],"chips",hasDecor],
+  ["decor","Holiday decorations",s=>s.holiday===NO_ORNAMENT_HOLIDAY?[]:split(HOL[s.holiday][1]),[],"chips",hasDecor],
   ["motifs","Greek symbols",s=>isOrnament(s)||hasProduct(s)?ornamentMotifOptions(s):[...new Set(selectedOrgs(s).flatMap(org=>motifsForOrg(org,false)))],[],"chips"],
   ["extras","More decorations",s=>split("Bows|Ribbon curls|Pearl strands|Flowers|Greenery|Stars|" +
     "Confetti|Glitter|Crystals|Balloons|Candles|Wrapped gifts|Luxe shopping bags|Butterflies|" +
@@ -2171,8 +2177,8 @@ function valueFor(s,key) {
 function normalize(s) {
   if (!Object.hasOwn(ORG,s.org)) s.org=DEFAULTS.org;
   s.extraOrg=selectedOrgs(s).slice(1);
-  if (!HOL[s.holiday]) s.holiday=DEFAULTS.holiday;
   if (!MODES.includes(s.mode)) s.mode=DEFAULTS.mode;
+  if (!HOL[s.holiday]||(s.holiday===NO_ORNAMENT_HOLIDAY&&!isOrnament(s))) s.holiday=DEFAULTS.holiday;
   if(s.bg==="Transparent alpha")s.scene="No background";
   if(s.bg==="Solid color")s.scene="Solid color";
   if(!SETTING_MENU.includes(s.scene))s.scene=LEGACY_SETTINGS[s.scene]||DEFAULTS.scene;
@@ -2420,6 +2426,11 @@ function setOrganizations(values){
 }
 function change(key,value) {
   if(key==="org"){setOrganizations([value]);return}
+  if(key==="mode"&&!starter&&isOrnament(state)&&state.holiday===NO_ORNAMENT_HOLIDAY&&value!==ORNAMENT_MODE){
+    starter={org:state.org,extraOrg:selectedOrgs(state).slice(1),holiday:"",mode:value};
+    cards=[];recent=[];renderCards();
+    status("Choose a holiday or occasion for this design.");
+  }
   if(key==="gesture")state.gestureExplicit=true;
   if(key==="holiday"&&value!==state.holiday) {
     if(!locks.decor)state.decor=[...(SEASON_STARTERS[value]||[])];
@@ -2937,7 +2948,19 @@ function renderStarter(){
 }
 function chooseStart(key,value){
   if(!starter)return;
+  const priorStudio=starter.mode===ORNAMENT_MODE;
   starter[key]=value;
+  if(key==="mode"&&value===ORNAMENT_MODE&&!starter.holiday){
+    starter.holiday=NO_ORNAMENT_HOLIDAY;
+    if(!priorStudio){
+      state.ornamentOutput=ORNAMENT_OUTPUTS.cutout;
+      state.ornamentStyle="Matte Collegiate Classic";
+      state.variationCount=1;
+      for(const k of ["ornamentOutput","ornamentStyle"])delete state.menuPicks[k];
+    }
+  }else if(key==="mode"&&value!==ORNAMENT_MODE&&starter.holiday===NO_ORNAMENT_HOLIDAY){
+    starter.holiday="";
+  }
   if(starter.org&&starter.holiday&&starter.mode){
     const fresh={...state,...starter,extraOrg:selectedOrgs(starter).slice(1)};
     if(fresh.org!==state.org){
@@ -2950,7 +2973,7 @@ function chooseStart(key,value){
       else if(selectedOrgs(fresh).length>1)fresh.cast=selectedOrgs(fresh).length===2?"Duet":"Group";
     }
     apply(fresh,{},true);
-    status("Ready. Add your design choices before generating.");
+    status(isOrnament(state)?"Ornament ready. Generate now or customize the ornament below.":"Ready. Add your design choices before generating.");
   }else{
     const priorOrg=state.org;
     if(starter.org){
@@ -2965,7 +2988,7 @@ function chooseStart(key,value){
     if(starter.mode)state.mode=starter.mode;
     normalize(state);
     persist();renderForm();
-    status("You can keep designing. Finish Project setup before generating.");
+    status(starter.mode===ORNAMENT_MODE?"Choose an organization to generate your ornament. A holiday is optional.":"You can keep designing. Finish Project setup before generating.");
   }
   $("start-"+key)?.querySelector("summary")?.focus({preventScroll:true});
 }
@@ -2974,6 +2997,10 @@ function renderForm() {
   $("identity").hidden=waiting&&!starter.org;
   for(const id of ["designSection","outputArea"])$(id).hidden=false;
   $("designSetupHint").hidden=!waiting;
+  $("designSetupHint").replaceChildren(document.createTextNode(state.mode===ORNAMENT_MODE?
+    "Choose an organization in ":"You can browse the options and start designing below. Finish "),
+    node("a","Project setup",{href:"#projectSetup"}),
+    document.createTextNode(state.mode===ORNAMENT_MODE?" to generate your ornament. A holiday is optional.":" to generate prompts."));
   for(const id of ["generate","exportJson","savePreset"])$(id).disabled=waiting;
   if(waiting)renderStarter();
   else $("quick").replaceChildren(...GROUPS.Quick.filter(k=>fieldVisible(state,k,"Quick")).map(buildField));
@@ -3878,7 +3905,7 @@ function randomize(surprise=false) {
   const current=wasStarter?starter.org:state.org;
   const before=wasStarter?normalize({
     ...blankProjectSettings(),...starter,
-    org:current||DEFAULTS.org,holiday:starter.holiday||pick(Object.keys(HOL).filter(h=>h!=="Custom")),
+    org:current||DEFAULTS.org,holiday:starter.holiday||pick(Object.keys(HOL).filter(h=>h!=="Custom"&&h!==NO_ORNAMENT_HOLIDAY)),
     mode:starter.mode||DEFAULTS.mode
   }):clone(state);
   if(wasStarter&&multiOrg(before)&&hasCast(before)&&before.cast==="Single")
@@ -4127,7 +4154,7 @@ function syncVariationCount(){
         state.variationCount=Number(v);persist();syncVariationCount();renderChoiceReview();
       });
   }
-  $("generate").textContent="Generate "+value;
+  $("generate").textContent=isOrnament(state)?(value==="1"?"Generate Ornament Prompt":"Generate "+value+" Ornament Prompts"):"Generate "+value;
   $("batchCharacterMode").value=state.batchCharacterMode;
   $("batchCharacterControl").hidden=Number(value)<2||!hasCast(state);
 }
@@ -4223,14 +4250,20 @@ $("showLocks").addEventListener("change",()=>{
   document.body.setAttribute("data-show-locks",$("showLocks").checked?"yes":"no");
 });
 $("openOrnaments").onclick=()=>{
-  if(starter){chooseStart("mode",ORNAMENT_MODE);return}
+  if(starter){
+    chooseStart("mode",ORNAMENT_MODE);
+    const target=starter?$("start-org")?.querySelector("summary"):document.querySelector('[data-name="Ornament design"] > summary');
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:"nearest"});
+    return;
+  }
   change("mode",ORNAMENT_MODE);renderForm();
   const heading=document.querySelector('[data-name="Ornament design"] > summary');
   heading.focus({preventScroll:true});heading.scrollIntoView({block:"nearest"});
 };
 function selfTest(){
   let pairs=0;
-  for(const org of Object.keys(ORG))for(const holiday of Object.keys(HOL).filter(k=>k!=="Custom")){
+  for(const org of Object.keys(ORG))for(const holiday of Object.keys(HOL).filter(k=>k!=="Custom"&&k!==NO_ORNAMENT_HOLIDAY)){
     const s=normalize({...DEFAULTS,org,holiday,motifs:ORG[org][5].map(m=>m[0])});
     const card=makeCards(s,{},1).picked[0];
     if(validate(s)||typeText(s)!==org||!card.prompt.includes(ORG[org][3])||
