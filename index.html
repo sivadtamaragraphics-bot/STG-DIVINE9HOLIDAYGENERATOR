@@ -167,75 +167,12 @@ body{padding-right:25px}
 .character-profile .profile-identity{margin:.2rem 0 .7rem;color:var(--deep)}
 .character-profile .profile-note{margin-top:.7rem}
 .character-profile .profile-note textarea{min-height:4rem}
-/* Display modes only change the studio UI, not the artwork settings. */
-.stg-display{display:inline-flex;gap:.4rem;align-items:center;color:#f5edf2;
-  font-size:.85rem;letter-spacing:normal;text-transform:none}
-.stg-display select{font:inherit;border:1px solid #ce88a9;padding:.3rem .5rem;background:#28232a;color:#fff}
-.stg-nav{display:flex;gap:.5rem .85rem;flex-wrap:wrap;margin:0 0 1rem;align-items:center}
-.stg-nav a{padding:.35rem .65rem;border:1px solid var(--line);border-radius:.65rem;background:var(--surface,#fff);font-weight:700}
-.stg-nav a:focus-visible{outline-offset:3px}
-#choiceReview,#promptHistory,#results,#quickHeading{scroll-margin-top:1rem}
-#choicePeek{display:flex;gap:.3rem .45rem;flex-wrap:wrap;margin:.5rem 0 0;max-width:100%}
-.choice-pill{border:1px solid var(--line);border-radius:1rem;padding:.12rem .48rem;font-size:.79rem;overflow-wrap:anywhere}
-#settings.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));
-  align-items:start;gap:.65rem;max-height:none;overflow:visible}
-.review-group{margin:0;padding:.7rem .85rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface,#fff)}
-.review-group h3{margin:0 0 .4rem}
-.review-group dl{margin:0}
-.choice-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.4rem;
-  padding:.28rem 0;border-top:1px solid var(--line);font-size:.83rem;overflow-wrap:anywhere}
-.choice-row dt{font-weight:700}
-.choice-row dd{margin:0;white-space:pre-wrap}
-.choice-row .not-picked{color:var(--muted);font-style:italic}
-.history-entry{margin:.55rem 0;padding:.7rem .8rem}
-.history-entry textarea{width:100%;min-height:11rem;padding:.55rem;resize:vertical;line-height:1.45;
-  border:1px solid var(--line);background:var(--surface,#fffdfb);color:var(--ink)}
-.history-controls{display:flex;gap:.55rem;flex-wrap:wrap;margin:.45rem 0}
-:root[data-ui-theme=day]{color-scheme:light;--paper:#fff;--surface:#fff;--line:#bfc9c4}
-:root[data-ui-theme=day] #backgroundPanel,:root[data-ui-theme=day] #characterStyles,
-:root[data-ui-theme=day] .pick-list,:root[data-ui-theme=day] .card textarea{background:#fff}
-:root[data-ui-theme=night]{color-scheme:dark;--paper:#15171b;--ink:#f4f1f5;--surface:#21252c;
-  --muted:#cbc5cf;--line:#565762;--deep:#badfc8;--green:#78c49a;scrollbar-color:#78c49a #25272f}
-:root[data-ui-theme=night] a{color:#a9e2c3}
-:root[data-ui-theme=night] .stg-beacons-link{color:#151217}
-:root[data-ui-theme=night] .hero{background:#14372b}
-:root[data-ui-theme=night] :is(section,.panel,details,fieldset,.card,.character-profile,#backgroundPanel,#characterStyles,#letterStage,#elementsPanel,#ornamentPrintPrep,[data-name="Ornament design"],[data-name="Ornament print size"]){
-  background:var(--surface);border-color:var(--line)}
-:root[data-ui-theme=night] :is(.card textarea,.field textarea,.field select,.field input:not([type=checkbox]),#orgSearch,#presetName){
-  background:#16191f;color:var(--ink);border:1px solid var(--line)}
-:root[data-ui-theme=night] :is(.identity,#ornamentTarget){background:#25362e;color:var(--ink)}
-:root[data-ui-theme=night] .identity-entry + .identity-entry{border-color:var(--line)}
-:root[data-ui-theme=night] :is(.checkbox-category,.field .lock){color:var(--muted);border-color:var(--line)}
-:root[data-ui-theme=night] .chip{border-color:#777985}
-:root[data-ui-theme=night] .chip:has(:checked){background:#254538;border-color:#8ecdab}
-:root[data-ui-theme=night] button:not(.action){background:#30363d;color:var(--ink);border-color:#79818d}
-:root[data-ui-theme=night] button:not(.action):hover,:root[data-ui-theme=night] button[aria-pressed=true]:not(.action){
-  background:#365649;color:#fff;border-color:#90d6af}
-:root[data-ui-theme=night] .action.shuffle{--action-bg:#26394f;--action-fg:#f0f6ff;--action-edge:#7f9dbc}
-:root[data-ui-theme=night] .action.surprise{--action-bg:#492a43;--action-fg:#ffe6f6;--action-edge:#bc81b1}
-:root[data-ui-theme=night] .action.clear{--action-bg:#493725;--action-fg:#fff1db;--action-edge:#ba9a72}
-:root[data-ui-theme=night] .action.copy{--action-bg:#224035;--action-fg:#d9fff0;--action-edge:#7ab8a0}
-:root[data-ui-theme=night] .action.pull{--action-bg:#37304d;--action-fg:#f0e7ff;--action-edge:#a395c9}
-:root[data-ui-theme=night] .action.choices{--action-bg:#303844;--action-fg:#ecf2fa;--action-edge:#8897ac}
-:root[data-ui-theme=night] :focus-visible{outline-color:#ff9dcc}
-:root[data-ui-theme=night] #stgPageScroll{background:#25272f;border-color:#565762}
-:root[data-ui-theme=night] #stgPageThumb{background:#78c49a}
-:root[data-ui-theme=night] ::-webkit-scrollbar-track{background:#25272f}
-:root[data-ui-theme=night] ::-webkit-scrollbar-thumb{background:#78c49a;border-color:#25272f}
-@media print{.stg-nav,.stg-display,.action-rail,.history-controls{display:none!important}}
 </style>
 </head>
 <body>
 <header>
 <div class="brandbar">
   <span>Sivad Tamara Graphics</span>
-  <label class="stg-display">Display
-    <select id="uiTheme">
-      <option value="regular">Regular</option>
-      <option value="day">Day (bright)</option>
-      <option value="night">Night (dark)</option>
-    </select>
-  </label>
   <a class="stg-beacons-link" href="https://beacons.ai/sivadtamaragraphics" target="_blank" rel="noopener noreferrer">Click Here - STG</a>
 </div>
 <div class="hero"><div class="hero-inner">
@@ -258,12 +195,6 @@ body{padding-right:25px}
 </div></div>
 </header>
 <main>
-<nav class="stg-nav" aria-label="Generator shortcuts">
-  <a href="#quickHeading">Start here</a>
-  <a id="designJump" href="#advancedHeading">Design choices</a>
-  <a href="#choiceReview">Review my choices</a>
-  <a href="#promptHistory">Last 3 prompts</a>
-</nav>
 <div class="workbench"><div class="builder">
 <section aria-labelledby="quickHeading">
 <div class="kicker">01 / Quick start</div>
@@ -280,27 +211,12 @@ Then choose how many you want, click <strong>Generate</strong>, and copy a promp
 <section id="designSection" aria-labelledby="advancedHeading">
 <div class="kicker">02 / Design choices</div><h2 id="advancedHeading">Design your picture</h2>
 <p class="help">Open a dropdown and check your choices. For traits like eyebrows, face shape and
-hairstyle, check several to offer alternatives. Decorations and accessories can appear together.
-Each variation set keeps one art style per character and the same theme. Choose whether the people themselves change under Make your prompts. Some settings, such as the project mode and finished print size, use one choice. Check Custom to type your own idea.</p>
-<details id="characterStyles" open>
-<summary>Shared character art styles</summary>
-<p class="style-note">A variation set uses one shared art style. If several are checked, the first chosen style is used for the batch. <strong>Surprise Me</strong> chooses once for the whole set. Individual style choices stay with their own characters.</p>
-<div id="styleControls"></div>
-</details>
-<details id="characterLineup" class="character-lineup" hidden>
-<summary>Individual characters · Character 1, Character 2 &amp; more</summary>
-<p class="help">Work through each person’s art style, appearance, hair, wardrobe, and pose. Check several outfits, poses, or hairstyles for variety. Face and body stay consistent unless you choose Character variation. Checked accessories can appear together. Dress each person here. The optional Default wardrobe below applies only to choices you leave unchecked. The order you check organizations determines their character assignments and hand signs.</p>
-<div id="characterCountMenu" class="field"></div>
-<div id="characterEditors"></div>
-</details>
-<details id="wardrobePanel">
-<summary>Default wardrobe (optional)</summary>
+hairstyle, check several to vary them across prompts. Decorations and accessories can appear together.
+Checked organizations and decorations appear together. Multiple style, occasion, or mockup choices vary across prompts. Some settings, such as the project mode and finished print size, use one choice. Check Custom to type your own idea.</p>
+<details id="wardrobePanel" open>
+<summary>Wardrobe · clothing, jewelry &amp; belts</summary>
 <p id="wardrobeHint" class="style-note"></p>
-<h3>Clothing, belts &amp; jewelry defaults</h3>
 <div class="grid" id="wardrobeControls"></div>
-<h3>Shoes, layers &amp; accessories defaults</h3>
-<div class="grid" id="wardrobeExtras"></div>
-<div id="wardrobeMark" class="grid ref-preview"></div>
 </details>
 <details id="backgroundPanel" open>
 <summary>Background</summary>
@@ -316,6 +232,18 @@ or type in anything else you want to add.</p>
 <summary>Oversized Greek letters &amp; character poses</summary>
 <p class="style-note">Make the letters big enough to sit on, lean on, or stand on. Pick a letter or let the tool choose.</p>
 <div class="grid" id="letterControls"></div>
+</details>
+<details id="characterStyles">
+<summary>Character art styles</summary>
+<p class="style-note"><strong>Surprise Me</strong> can pick any style. Check one or more
+specific looks to use just those styles. Each prompt uses one look.</p>
+<div id="styleControls"></div>
+</details>
+<details id="characterLineup" class="character-lineup" hidden>
+<summary>Individual characters · Character 1, Character 2 &amp; more</summary>
+<p class="help">Use these panels for details that belong to one person. An organization is assigned in the order you checked it, with its own colors and hand sign. Leave any option on “Use shared settings” to use the main cast settings.</p>
+<div id="characterCountMenu" class="field"></div>
+<div id="characterEditors"></div>
 </details>
 <div id="advanced"></div>
 <p id="dtfNotice" class="help" hidden><strong>Fabric DTF is on.</strong> This prompt includes the /dtf command and calls for transparent print artwork only. Enter the intended transfer dimensions. Once rendered, use the PNG check below.</p>
@@ -356,14 +284,6 @@ or type in anything else you want to add.</p>
 <h2 id="actionHeading">Make your prompts</h2>
 <div class="field">
 <div id="variations"></div>
-<div id="batchCharacterControl" hidden>
-<label for="batchCharacterMode">Characters across variations</label>
-<select id="batchCharacterMode" aria-describedby="batchCharacterHelp">
-<option value="consistent">Consistent character</option>
-<option value="varied">Character variation</option>
-</select>
-<p class="help" id="batchCharacterHelp">Keep the same face and body, or let the people look different. The organization, theme, and art style stay the same either way.</p>
-</div>
 </div>
 <div class="action-grid">
 <button type="button" class="primary action make" id="generate">Generate 5</button>
@@ -372,8 +292,6 @@ or type in anything else you want to add.</p>
 <button type="button" class="action clear" id="reset">Reset / Clear All</button>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
-<div id="choicePeek"></div>
-<p class="help"><a href="#choiceReview">Review all choices</a></p>
 </section>
 <section aria-labelledby="saveHeading">
 <h2 id="saveHeading">Copy or download</h2>
@@ -386,16 +304,13 @@ or type in anything else you want to add.</p>
 </section>
 </aside>
 </div>
-<section id="choiceReview" aria-labelledby="summaryHeading">
-<div class="kicker">03 / Review</div><h2 id="summaryHeading">Your choices</h2>
-<p class="help">Updates as you pick. This shows active settings, including defaults. Optional items you left blank are marked separately where they matter.</p>
-<p id="choiceReviewNotice" class="help"></p>
-<div id="settings" class="review-grid"></div>
-<p class="help"><a href="#quickHeading">Back to the generator</a></p>
-</section>
 <div class="studio output-area" id="outputArea">
 <div>
-
+<section aria-labelledby="summaryHeading">
+<div class="kicker">03 / Preview</div><h2 id="summaryHeading">Your choices</h2>
+<p class="help">Here’s what you picked. You can change anything before you generate.</p>
+<div id="settings"></div>
+</section>
 <section id="results" aria-labelledby="resultsHeading">
 <div class="kicker">04 / Prompt collection</div><h2 id="resultsHeading">Your prompt cards</h2>
 <p class="help">Copy a prompt and paste it into ChatGPT or another image tool to make the picture.</p>
@@ -409,15 +324,6 @@ or type in anything else you want to add.</p>
 </section>
 </div>
 </div>
-<section id="promptHistory" aria-labelledby="historyHeading">
-<div class="kicker">05 / History</div><h2 id="historyHeading">Last 3 prompts</h2>
-<p class="help" id="historyHelp">Your three most recently generated prompts are saved on this browser. Download a text copy to keep them elsewhere.</p>
-<div id="promptHistoryList"></div>
-<div class="history-controls">
-<button type="button" class="action pull" id="downloadHistory" disabled>Download last 3 prompts</button>
-</div>
-<p id="historyStatus" class="help" role="status"></p>
-</section>
 </main>
 <footer class="stg-footer">
   <p><strong>STG — Sivad Tamara Graphics™ Intellectual Property.</strong> This generator may not be edited, resold, or shared without written permission. Created 2026.</p>
@@ -490,9 +396,11 @@ function orgCast(s){
 // Public photo poses only. Keep this lookup separate from the on-screen instructions.
 const GESTURES = {
   // USC Digital Folklore Archives; Stevens Indicator; Ausdance stepping paper.
-  "ΑΦΑ":["Alpha hand sign","Show one palm toward the viewer. Extend the thumb and pinky outward in opposite directions; curl the index, middle and ring fingers into the palm, with their nails visible. Keep the silhouette clear. Do not raise the index finger."],
+  "ΑΦΑ":["Alpha hand sign","Raise one hand with the back facing the viewer. Extend the thumb and " +
+    "pinky out to the sides, and curl the other three fingers into the palm."],
   // Creator-approved finger placement from the original build brief.
-  "ΑΚΑ":["AKA pinky","Palm toward the viewer, pinky pointing straight up and the only raised finger. Curl the index, middle and ring fingers into the palm. Lay the thumb across the front of all three curled fingers, covering them; keep the thumb tucked in, never extended sideways."],
+  "ΑΚΑ":["AKA pinky","Raise only the pinky. Curl the index, middle and ring fingers into the palm, " +
+    "and press the thumb across those curled fingers. Do not stick the thumb out."],
   // Traditional greeting as documented by EMU News and the Chicago Defender.
   "ΚΑΨ":["Kappa hand sign","Hold up the right hand. Touch the index fingertip to the thumb tip. " +
     "Keep the middle, ring and pinky fingers raised."],
@@ -529,17 +437,21 @@ function effectiveCast(s){
   return s.cast;
 }
 function handReference(s,r,org){return r.gestures?.[org]||(org===s.org?r.gesture:"")||""}
-// A photo overrides the organization's built-in instructions only when one is loaded.
-function handSignDirection(s,r,org){
-  const [name,instructions]=GESTURES[org];
-  const file=handSignMode(s)==="Use my reference"?handReference(s,r,org):"";
-  return name+" — "+(file?
-    "Use the attached reference "+JSON.stringify(file)+" for this organization only. Match its palm, finger placement and viewing angle.":
-    instructions);
+function validateHandSigns(s,r){
+  if(handSignMode(s)!=="Use my reference"||!FIELDS.gesture.rule(s))return "";
+  if(selectedOrgs(s).some(org=>handReference(s,r,org)))return "";
+  return multiOrg(s)?"Add at least one hand-sign reference or select All selected organizations’ hand signs.":
+    "Select a hand-sign reference or turn the hand sign off.";
 }
 function jointHandSigns(s,r={},memberCharacters=false){
   if(!multiOrg(s)||handSignMode(s)==="Off")return "";
-  const lines=selectedOrgs(s).map(org=>"- "+org+" · "+handSignDirection(s,r,org));
+  const mode=handSignMode(s);
+  const lines=selectedOrgs(s).map(org=>{
+    const [name,instructions]=GESTURES[org], file=mode==="Use my reference"?handReference(s,r,org):"";
+    return "- "+org+" · "+name+" — "+(file?
+      "Use the attached reference "+JSON.stringify(file)+" for this organization only. Match its palm, finger placement and viewing angle.":
+      instructions);
+  });
   return "HAND SIGNS — Include one separate, visible hand sign for every checked organization. "+
     (memberCharacters?"Each organization’s own representative performs its assigned sign. Arrange the members so no hands overlap. ":
       "Use standalone illustrated hand-sign motifs in their own matching color areas. Do not add full people or pose any existing guests as members. ")+
@@ -547,65 +459,13 @@ function jointHandSigns(s,r={},memberCharacters=false){
     "Prioritize a clear view of fingers and palms. Adjust poses or hold props in a way that does not obstruct any required sign.\n"+lines.join("\n");
 }
 const PROFILE_SHARED="Use shared settings";
-const FRAME_RULES={
-  "Automatic framing":["4:5",""],
-  "Face close-up":["1:1","Frame the head and face close, with room for the hairstyle. If a required hand sign is on, show the whole hand beside the face with all fingertips visible."],
-  "Head & shoulders":["4:5","Include the complete head, hairstyle, neck and both shoulders. Keep required hand signs and fingers inside the frame."],
-  "Upper body (waist up)":["4:5","Frame from the top of the head to the waist. Include both shoulders and any required hand signs, without cutting off fingers."],
-  "Three-quarter body (knees up)":["4:5","Frame from the top of the head to the knees. Leave space around the hands and keep the whole selected sign visible."],
-  "Full body (head to toe)":["9:16","Show the entire figure from the top of the head to the soles of both shoes with breathing room. Do not crop hair, hands or footwear."],
-  "Wide group / environmental":["3:2","Leave horizontal space around the cast and setting. Keep all faces, signs and required lettering visible and separated."]
-};
-const DESIGNER_EYEWEAR=[
-  "Chanel-inspired quilted-temple sunglasses","Dior-inspired sculptural sunglasses",
-  "Gucci-inspired sunglasses","Men’s Gucci-inspired square acetate sunglasses",
-  "Men’s Prada-inspired metal aviator sunglasses","Men’s Tom Ford-inspired navigator sunglasses",
-  "Prada-inspired sunglasses","Versace-inspired sunglasses","Dior-inspired sunglasses",
-  "Women’s Celine-inspired oversized sunglasses","Women’s Saint Laurent-inspired cat-eye sunglasses",
-  "Women’s Versace-inspired butterfly sunglasses"
-];
-const TRAVEL_BAGS=[
-  "D9 embossed full-grain leather duffel","D9 embroidered garment bag",
-  "D9 leather carry-on with embossed initials","D9 leather weekend bag with stitched initials",
-  "D9 rolling trunk with leather trim","D9 two-piece luggage set with leather luggage tags",
-  "Full-grain leather weekender","Grained leather garment bag","Leather cabin duffel with brass hardware",
-  "Leather rolling carry-on with reinforced corners","Pebbled leather overnight bag","Suede and leather weekender",
-  "Goyard-inspired cabin case","Gucci-inspired leather weekender","Louis Vuitton-inspired structured travel trunk",
-  "Montblanc-inspired full-grain leather duffel","Prada-inspired leather-trim carry-on"
-];
-const HANDBAGS=[
-  "Bottega Veneta-inspired woven shoulder bag","Celine-inspired structured leather handbag",
-  "Chanel-inspired top-handle vanity bag","Dior-inspired quilted top-handle handbag",
-  "Men’s Bottega Veneta-inspired woven leather crossbody","Men’s Louis Vuitton-inspired leather messenger",
-  "Men’s Prada-inspired leather-trim travel tote","Men’s Saint Laurent-inspired slim leather crossbody",
-  "Women’s Gucci-inspired structured shoulder bag","Women’s Louis Vuitton-inspired leather satchel"
-];
-const PROFILE_GROUPS=[
-  ["1. Art style",["artStyle"]],
-  ["2. Face & body",["age","skin","undertone","eyes","brows","face","height","build","makeup","facialHair"]],
-  ["3. Hair",["hairTexture","hair","hairColor"]],
-  ["4. This character’s clothes, shoes & accessories",["clothes","greekWear","tops","bottoms","dresses","suits","outer","shoes","belts","sunglasses","handbags","luggage","accessories"]],
-  ["5. Expression, pose & placement",["expression","pose","position"]]
-];
-const PROFILE_LOOK_FIELDS=new Set(["age","undertone","eyes","brows","face","height","build","makeup","facialHair","hairTexture","hairColor"]);
-const PROFILE_WEAR_FIELDS=new Set(["greekWear","tops","bottoms","dresses","suits","outer","belts"]);
 const PROFILE_OPTIONS={
-  artStyle:["Art style",[]],
   skin:["Skin tone",["Deep espresso","Rich mahogany","Brown","Caramel","Warm honey","Light brown","Fair"]],
   hair:["Hairstyle",["Natural curls","Twists","Locs","Braids","Short natural cut","Brush waves","Clean fade","Bald","High puff","Sleek ponytail","Silk press"]],
-  clothes:["Full outfit preset (optional)",["Classic collegiate layers","Varsity jacket","Tailored suit","Coordinated knitwear","Festive formalwear","Modern streetwear","Athletic set","Holiday pajamas"]],
-  shoes:["Shoes",[]],
-  accessories:["Accessories",[]],
+  clothes:["Wardrobe",["Classic collegiate layers","Varsity jacket","Tailored suit","Coordinated knitwear","Festive formalwear","Modern streetwear","Athletic set","Holiday pajamas"]],
   expression:["Expression",["Natural smile","Broad smile","Confident smize","Laughing","Relaxed neutral"]],
   pose:["Pose",["Standing beside the lettering","Seated beside the lettering","Leaning beside the lettering","Facing camera with relaxed shoulders","Easy walking pose","Three-quarter portrait pose"]],
-  position:["Placement",["Far left","Left","Center","Right","Far right","Behind the lettering"]],
-  age:["Adult age range",[]],undertone:["Undertone",[]],eyes:["Eye color",[]],brows:["Eyebrows",[]],
-  face:["Face shape",[]],height:["Height",[]],build:["Build",[]],makeup:["Makeup & lashes",[]],
-  facialHair:["Facial hair",[]],hairTexture:["Hair texture",[]],hairColor:["Hair color",[]],
-  sunglasses:["Sunglasses · classic & designer-inspired",[]],handbags:["Handbags & everyday bags",[]],
-  luggage:["Luggage & leather duffels",[]],
-  greekWear:["Greek-letter apparel",[]],tops:["Tops & layers",[]],bottoms:["Bottoms",[]],
-  dresses:["Dresses & gowns",[]],suits:["Suits & tailoring",[]],outer:["Jackets & coats",[]],belts:["Belts",[]]
+  position:["Placement",["Far left","Left","Center","Right","Far right","Behind the lettering"]]
 };
 const illustratedOrnament=s=>ornamentFaceDesign(s)&&s.ornamentStyle==="Illustrated Character & Quote Disc";
 const lineupEditable=s=>hasCast(s)||(ornamentFaceDesign(s)&&menuHas(s,"ornamentStyle","Illustrated Character & Quote Disc"));
@@ -637,52 +497,15 @@ function numberedCharacters(s,editing=false){
     return {i:i+1,org,gender,key,profile:s.characterProfiles?.[key]||{}};
   });
 }
-function profileAudienceAllows(key,value,gender){
-  const audience=wardrobeAudience(key,value);
-  return audience==="shared"||gender==="adult"||audience===(gender==="man"?"men":"women");
-}
-function profileMenuRows(s,c,key){
-  if(key==="artStyle")return alphaSort(Object.keys(STYLE_NAMES)).map(value=>({value,heading:""}));
-  const sample={...s,org:c.org||s.org,extraOrg:[]};
-  if(key==="hair"){
-    sample.hairMenu=c.gender==="woman"?"Women’s styles":c.gender==="man"?"Men’s styles":"All styles";
-    return alphaSort([...new Set([...rawOptions(FIELDS.hair,sample),...PROFILE_OPTIONS.hair[1]])].filter(v=>!WARDROBE_SPECIALS.includes(v))).map(value=>({value,heading:""}));
-  }
-  if((key==="makeup"&&c.gender==="man")||(key==="facialHair"&&c.gender==="woman"))return [];
-  if(PROFILE_LOOK_FIELDS.has(key)||["expression","pose"].includes(key)){
-    return alphaSort([...new Set([...rawOptions(FIELDS[key],sample),...PROFILE_OPTIONS[key][1]])].filter(v=>!["Artist choice","Surprise Me","Custom"].includes(v))).map(value=>({value,heading:""}));
-  }
-  if(["sunglasses","handbags","luggage"].includes(key)){
-    const gear=rawOptions(FIELDS.gear,sample);
-    const values=key==="sunglasses"?[...DESIGNER_EYEWEAR,...rawOptions(FIELDS.glasses,sample).filter(isSunglass),"Shades"]:
-      key==="luggage"?gear.filter(isTravelBag):gear.filter(v=>!isTravelBag(v)&&/bag|tote|clutch|satchel|crossbody|messenger|briefcase/i.test(v));
-    return wardrobeRows(key,[...new Set(values)].filter(v=>profileAudienceAllows(key,v,c.gender)));
-  }
-  if(["clothes","shoes","accessories"].includes(key)||PROFILE_WEAR_FIELDS.has(key)){
-    const wardrobeKey=key==="clothes"?"outfit":key==="shoes"?"footwear":key;
-    const extra=key==="accessories"?rawOptions(FIELDS.jewelry,sample):PROFILE_OPTIONS[key][1];
-    const values=[...new Set([...rawOptions(FIELDS[wardrobeKey],sample),...extra])].filter(value=>
-      !WARDROBE_SPECIALS.includes(value)&&profileAudienceAllows(wardrobeKey,value,c.gender)&&!(key==="accessories"&&isSunglass(value)));
-    return wardrobeRows(wardrobeKey,values);
-  }
-  return alphaSort(PROFILE_OPTIONS[key][1]).map(value=>({value,heading:""}));
-}
 function cleanProfiles(s){
   const source=s.characterProfiles;
   const clean={};
   if(source&&typeof source==="object"&&!Array.isArray(source)){
     for(const [key,raw] of Object.entries(source).slice(0,120)){
       if(!/^[1-9]-(?:[Α-Ω]{3}|guest-(?:woman|man|adult))$/u.test(key)||!raw||typeof raw!=="object")continue;
-      const profile={}, identity=key.slice(2), org=Object.hasOwn(ORG,identity)?identity:"";
-      const gender=org?(ORG[org][2]==="Sorority"?"woman":"man"):identity.replace(/^guest-/,"");
-      const c={org,gender};
-      for(const field of Object.keys(PROFILE_OPTIONS)){
-        if(!raw[field]&&field!=="sunglasses")continue;
-        const menu=profileMenuRows(s,c,field).map(row=>row.value);
-        const prior=field==="sunglasses"?[...[raw[field]].flat(),...[raw.accessories].flat().filter(isSunglass)]:[raw[field]].flat();
-        const values=[...new Set(prior)].filter(value=>menu.includes(value));
-        if(values.length)profile[field]=field==="accessories"||values.length>1?alphaSort(values):values[0];
-      }
+      const profile={};
+      for(const [field,[,values]] of Object.entries(PROFILE_OPTIONS))
+        if(values.includes(raw[field]))profile[field]=raw[field];
       if(typeof raw.details==="string"&&raw.details.trim())profile.details=raw.details.slice(0,300);
       if(Object.keys(profile).length)clean[key]=profile;
     }
@@ -701,21 +524,17 @@ function characterLineupPrompt(s,r={}){
       "Guest · "+(gender==="adult"?"adult":"adult "+gender)+" · not a member";
     const ownSign=org&&mode!=="Off"&&!assigned.has(org);
     if(ownSign)assigned.add(org);
-    const detail=Object.entries(PROFILE_OPTIONS).filter(([key])=>profile[key]).map(([key,[label]])=>
-      key==="artStyle"?"Art style for this character only: "+profile.artStyle+" — "+STYLE_NAMES[profile.artStyle]:
-        label+": "+(Array.isArray(profile[key])?profile[key].join(", "):profile[key]));
+    const detail=Object.entries(PROFILE_OPTIONS).filter(([key])=>profile[key]).map(([key,[label]])=>label+": "+profile[key]);
     if(profile.details?.trim())detail.push("Individual wardrobe or appearance details: "+profile.details.trim());
-    if(profile.luggage&&[profile.luggage].flat().some(isD9Travel))detail.push(d9LuggageNote(org?[org]:[]));
     if(ownSign){
-      const photo=mode==="Use my reference"&&handReference(s,r,org);
-      const direction=photo||(illustratedOrnament(s)&&!multiOrg(s))?
-        handSignDirection(s,r,org).replace(/\.$/,""):GESTURES[org][0];
-      detail.push("Hand sign: "+direction);
+      const reference=mode==="Use my reference"?handReference(s,r,org):"";
+      const detailed=illustratedOrnament(s)&&!multiOrg(s)?" — "+GESTURES[org][1]:"";
+      detail.push("Hand sign: "+GESTURES[org][0]+(reference?" using the separately attached "+JSON.stringify(reference)+" reference":detailed));
     }else detail.push("Hands: relaxed, with no hand sign");
     return "CHARACTER "+i+" — "+identity+". "+detail.join(". ")+".";
   });
   return "INDIVIDUAL CHARACTER LINEUP — Show exactly "+roster.length+" distinct "+(roster.length===1?"person":"people")+
-    " in one composition. Keep the slots in order unless a placement is specified. Do not print character numbers or labels. Individual choices apply only to the numbered person and override shared styling, not organization identity, hand-sign assignments, men’s appearance rules or letter visibility. Do not swap faces, outfits, colors, poses, shoes, accessories, art styles or gestures between people. Keep different selected art styles distinct, but unify the composition with balanced lighting and believable scale.\n"+rows.join("\n");
+    " in one composition. Keep the slots in order unless a placement is specified. Do not print character numbers or labels. Individual choices apply only to the numbered person and override shared styling, not organization identity, hand-sign assignments, men’s appearance rules or letter visibility. Do not swap faces, outfits, colors, poses or gestures between people.\n"+rows.join("\n");
 }
 const HOL = {
   Christmas: [
@@ -965,6 +784,8 @@ function ornamentText(s){
   return [...fields,...names].filter(Boolean).join("\n");
 }
 function validateOrnament(s,r={}){
+  const handError=validateHandSigns(s,r);
+  if(handError)return handError;
   if(ornamentMotifOnly(s)){
     if(hasCustom(s,"motifs")&&!customFor(s,"motifs"))return "Enter the name of your custom ornament motif.";
     return pickedValues(s,"motifs").length||(multiOrg(s)&&handSignMode(s)!=="Off")?"":
@@ -1130,7 +951,7 @@ const DEFAULTS = {
   style:["Surprise Me"],expression:"Natural expression",
   pose:"Surprise Me",letterScale:"Auto",letterInteraction:"None",letterTarget:"Best fit",outfit:"Holiday wardrobe",scene:"Modern city street",
   finish:"Surprise Me",direction:"Surprise Me",decor:["Glass ornaments"],textMode:"Greek only",includeYear:false,
-  gesture:"Off",variationCount:5,batchCharacterMode:"consistent",customs:{},place:"Background décor",
+  gesture:"Off",variationCount:5,customs:{},place:"Background décor",
   motifs:[],extras:[],accessories:[],gear:[],product:"T-shirt",exact:"",
   type:"Clean varsity block",layout:"Straight line",role:"Member portrait",
   density:"Balanced",orient:"As formatted",print:"Off",
@@ -1177,7 +998,9 @@ const STYLE_GROUPS = {
       "and mouth shape even if the expression is calm, without forcing an open mouth. " +
       "Make the mouth visibly wider than the eye-to-eye span and give the lips sculpted shape " +
       "and crisp gloss. Do not settle for a realistic face with just a bigger smile",
-    "3D Big Mouth Reaction Cartoon":"make the mouth the first thing viewers notice. Stretch it cheek to cheek, wider than the eye-to-eye span, with extremely oversized sculpted lips filling much of the lower face. Use rounded cheeks, strong brows, and distinct laughs, smirks or side-eyes. This is a boldly exaggerated cartoon, not a realistic portrait with a slightly larger smile",
+    "3D Big Mouth Reaction Cartoon":"make the comic reaction the focus with a dramatically " +
+      "stretched mouth, rounded cheeks and strong eyebrows. Laughs, smirks and side-eyes use " +
+      "different expressions, with thick lip shapes and a big cartoon silhouette",
     "3D Urban Cartoon":"modern street-style wardrobe, bold facial shapes, expressive larger eyes, " +
       "a clear silhouette and sculpted depth with crisp shadows",
     "3D Urban Airbrush Caricature":"sharply defined oversized features, smooth airbrushed shading " +
@@ -1462,8 +1285,7 @@ const hasDecor = () => true;
 group("Quick",[
   ["org","Organizations",()=>Object.keys(ORG)],["holiday","Holiday or occasion",()=>Object.keys(HOL)],
   ["mode","Design mode",()=>MODES],
-  ["framing","Camera framing",()=>Object.keys(FRAME_RULES),"Automatic framing","select",hasCast],
-  ["ratio","Format","1:1|4:5|9:16|4:3|3:2|16:9|US Letter|Custom|Auto",undefined,"select",s=>!isOrnament(s)],
+  ["ratio","Format","1:1|4:5|9:16|4:3|3:2|16:9|US Letter|Custom",undefined,"select",s=>!isOrnament(s)],
   ["cast","Characters","None|Single|Duet|Line-up|Group",undefined,"select",s=>!isOrnament(s)],
   ["gesture","Hand signs",s=>["Off","Built in","Use my reference"],"Off","select",s=>hasCast(s)||multiOrg(s)||lineupEditable(s)]
 ]);
@@ -1587,7 +1409,7 @@ group("Face & hair",[
     "None","select",womenInCast],
   ["glasses","Glasses","None|Clear frames|Rimless glasses|Gold wire frames|Black square frames|" +
     "Round vintage frames|Cat-eye glasses|Browline glasses|Tortoiseshell frames|Oversized frames|" +
-    "Rectangular sunglasses|Aviators|Shield sunglasses|Tinted lenses|Sport sunglasses|"+DESIGNER_EYEWEAR.join("|")],
+    "Rectangular sunglasses|Aviators|Shield sunglasses|Tinted lenses|Sport sunglasses"],
   ["nails","Nails","None|Short natural nails|Sheer nude|Classic French tips|Colored French tips|" +
     "Chrome nails|Solid gloss|Matte nails|Velvet cat-eye nails|Glazed pearl nails|Ombré nails|" +
     "Marble nails|Minimal nail art|Rhinestone accents|Holiday nail art|Color-block nails|" +
@@ -1702,9 +1524,7 @@ const WARDROBE_CHECKBOX_SECTIONS={
       "Louis Vuitton-inspired canvas belt with dark leather trim|" +
       "Hermès-inspired reversible leather belt|Ferragamo-inspired polished buckle belt|" +
       "Saint Laurent-inspired slim leather belt|Bottega Veneta-inspired woven leather belt|" +
-      "Versace-inspired sculptural gold buckle belt|Prada-inspired smooth leather belt|"+
-      "Men’s Gucci-inspired pebbled leather dress belt|Men’s Louis Vuitton-inspired reversible leather belt|Men’s Ferragamo-inspired leather belt with brushed buckle|"+
-      "Women’s Gucci-inspired slim leather waist belt|Women’s Louis Vuitton-inspired grained leather belt|Women’s Saint Laurent-inspired polished buckle belt"),
+      "Versace-inspired sculptural gold buckle belt|Prada-inspired smooth leather belt"),
     "Classic & statement belts":split("Classic black leather belt|Cognac leather dress belt|" +
       "Patent leather waist belt|Wide corset belt|Rhinestone buckle belt|Crystal chain belt|" +
       "Gold chain waist belt|Silver chain waist belt|Pearl chain waist belt|" +
@@ -1713,64 +1533,6 @@ const WARDROBE_CHECKBOX_SECTIONS={
   }
 };
 const wardrobeOptions=k=>Object.values(WARDROBE_CHECKBOX_SECTIONS[k]).flat();
-const isSunglass=v=>typeof v==="string"&&/sunglasses|aviators|^shades$/i.test(v);
-const isTravelBag=v=>/luggage|duffel|carry-on|rolling|cabin case|garment bag|travel trunk|weekender|weekend bag|overnight bag/i.test(v);
-const isD9Travel=v=>typeof v==="string"&&/^D9 /i.test(v)&&isTravelBag(v);
-function d9LuggageNote(orgs){
-  return "D9 LUGGAGE — Coordinate leather panels and hardware to the assigned organization’s palette. "+
-    (orgs.length?"Use only the exact assigned Greek letters "+orgs.join(" / ")+" as one stitched or embossed mark per applicable bag. This requested mark applies only to luggage and is separate from any headline and clothing restrictions. ":
-      "Use colors only for a guest’s luggage, without suggesting membership. ")+
-    "No invented crests, shields, brand logos or extra writing.";
-}
-const WARDROBE_AUDIENCE_KEYS=new Set(["greekWear","tops","bottoms","dresses","suits","jewelry","belts","outfit","outer",
-  "clothingLayers","footwear","accessories","gear","clothingMaterial"]);
-const WARDROBE_SPECIALS=["None","Artist choice","Holiday wardrobe","Surprise Me","Custom"];
-const WARDROBE_AUDIENCES=[["men","Men’s styles"],["women","Women’s styles"],["shared","Unisex & shared"]];
-const alphaSort=values=>[...values].sort((a,b)=>a.localeCompare(b,"en",{sensitivity:"base",numeric:true}));
-function wardrobeAudience(key,value){
-  if(!value||WARDROBE_SPECIALS.includes(value))return "shared";
-  const v=value.toLowerCase();
-  if(/^women[’']s /.test(v))return "women";
-  if(/^men[’']s /.test(v))return "men";
-  if(key==="footwear"){
-    if(/heels|stiletto|slingbacks|pumps|ballet flats|mary janes|mules|knee[- ]high|knee boots/.test(v))return "women";
-    if(/oxfords|brogues|dress shoes|dress boots|loafers/.test(v))return "men";
-    return "shared";
-  }
-  if(["accessories","jewelry","belts","gear","handbags"].includes(key)){
-    if(/clutch|evening bag|top-handle bag|saddle bag|baguette bag|quilted chain bag|structured handbag|tote purse|hair wrap|head scarf|headband|hair clips|hoops|pearls?|chandelier|drop earrings|statement earrings|sculptural (gold bangle|earrings)|bangle stack|charm bracelet|brooch|clover (necklace|bracelet)|cocktail ring|serpent bracelet|corset belt|chain waist belt|chain belt|waist sash|waist belt/.test(v))return "women";
-    if(/cuff[ -]?links|bow tie|necktie|tie bar|pocket square|suspenders|signet ring|diamond pinky ring|cuban link|leather briefcase|patek philippe-inspired dress watch|tom ford-inspired silk tie|tactical web belt/.test(v))return "men";
-    return "shared";
-  }
-  if(key==="dresses"||/\bdresses\b|\bgown\b|\bskirt\b|\bskort\b|blouse|\bpantsuit\b|palazzo|high-waisted|leggings|yoga flares|ribbed bike shorts|paperbag-waist|high-rise mom jeans|boyfriend jeans|off-the-shoulder|cape coat|belted wrap coat|evening shawl|luxury floor-length feather coat|\bdress$/.test(v))return "women";
-  if(/\btuxedo\b|dinner (jacket|suit)|waistcoat|leisure suit|dress shirt|slim-fit dress pants|chinos|wool overcoat|\bsport coat\b/.test(v))return "men";
-  return "shared";
-}
-function rawOptions(f,s){
-  return typeof f.options==="function"?f.options(s):f.options?split(f.options):[];
-}
-function wardrobeRows(key,values){
-  const rows=WARDROBE_SPECIALS.filter(value=>values.includes(value)).map(value=>({value,heading:""}));
-  for(const [audience,heading] of WARDROBE_AUDIENCES){
-    const choices=alphaSort(values.filter(value=>!WARDROBE_SPECIALS.includes(value)&&wardrobeAudience(key,value)===audience));
-    choices.forEach((value,i)=>rows.push({value,heading:i===0&&key!=="clothingMaterial"?heading:""}));
-  }
-  return rows;
-}
-function wardrobeContext(s,extra){
-  if(!(menInCast(s)&&womenInCast(s)))return "";
-  const byAudience={men:[],women:[]};
-  for(const key of ["greekWear","tops","bottoms","dresses","suits","jewelry","belts","outfit","outer","clothingLayers","footwear","accessories","gear"]){
-    if(!FIELDS[key].rule(s))continue;
-    for(const value of pickedValues(extra,key)){
-      const group=wardrobeAudience(key,value);
-      if(group!=="shared")byAudience[group].push(value);
-    }
-  }
-  const lines=Object.entries(byAudience).filter(([,items])=>items.length)
-    .map(([group,items])=>(group==="men"?"Men only":"Women only")+" — "+[...new Set(items)].join(", "));
-  return lines.length?"WARDROBE ASSIGNMENTS — In the mixed cast, keep these shared wardrobe choices on the indicated people. When a wardrobe instruction says featured lead, use the lead of the relevant group. If an individual character has an explicit choice for the same item category, use that person’s choice only.\n"+lines.join("\n"):"";
-}
 group("Wardrobe",[
   ["greekWear","Greek-letter apparel",()=>["None",...GREEK_WARDROBE],"None"],
   ["tops","Tops & layers","None|Classic crewneck tee|Fitted T-shirt|Oversized streetwear T-shirt|" +
@@ -1819,19 +1581,18 @@ group("Clothes, accessories & gifts",[
   ["clothingMaterial","Clothing fabric",()=>["Artist choice",...MATERIALS]],
   ["footwear","Shoes",s=>[...split("Artist choice|Classic loafers|Penny loafers|Oxfords|Brogues|Dress boots|" +
     "Chelsea boots|High-top sneakers|Low-top sneakers|Running shoes|Platform sneakers|Slides|" +
-    "Strappy heels|Stilettos|Ankle boots|Knee-high boots|Cowboy boots|Ballet flats|Women’s penny loafers|Women’s driving loafers|Men’s cap-toe Oxfords|Men’s derby shoes|" +
+    "Strappy heels|Stilettos|Ankle boots|Knee-high boots|Cowboy boots|Ballet flats|" +
     "Mary Janes|Kitten heels|Block heels|Mules|Combat boots|Barefoot|Christian Louboutin-inspired red-sole pumps|Jimmy Choo-inspired crystal heels|Manolo Blahnik-inspired buckle pumps|Gianvito Rossi-inspired stilettos|Valentino-inspired studded heels|Chanel-inspired two-tone slingbacks|Dior-inspired slingbacks|Saint Laurent-inspired heels|Gucci-inspired horsebit loafers|Prada-inspired chunky loafers|Ferragamo-inspired dress loafers|Tom Ford-inspired velvet loafers|Christian Louboutin-inspired dress shoes|Louis Vuitton-inspired leather sneakers|Balenciaga-inspired chunky sneakers|Alexander McQueen-inspired platform sneakers|Nike Jordan-inspired high tops|Versace-inspired dress shoes|Bottega Veneta-inspired woven leather mules"),
-    ...split("Men’s Gucci-inspired leather horsebit loafers|Men’s Ferragamo-inspired cap-toe dress shoes|Men’s Prada-inspired leather derby shoes|Men’s Louis Vuitton-inspired leather low-tops|Women’s Gucci-inspired platform loafers|Women’s Prada-inspired slingback pumps|Women’s Louis Vuitton-inspired leather sneakers|Women’s Jimmy Choo-inspired metallic block heels"),
-    ...(selectedOrgs(s).includes("ΩΨΦ")?["Gold combat boots with purple laces"]:[])]],
+    ...(s.org==="ΩΨΦ"?["Gold combat boots with purple laces"]:[])]],
   ["accessories","Jewelry & accessories","Pearls|Studs|Hoops|Cuff links|Bow tie|Watch|" +
-    "Hat|Beanie|Visor|Eyeglasses|Shades|Neck scarf|Head scarf|Gloves|" +
+    "Hat|Beanie|Visor|Eyeglasses|Shades|Neck scarf|Head scarf|Gloves|Knee boots|Loafers|" +
     "Pearl necklace|Layered necklaces|Statement earrings|Charm bracelet|Signet ring|Tie bar|" +
     "Pocket square|Suspenders|Leather belt|Silk hair wrap|Beret|Fedora|Bucket hat|" +
     "Headband|Hair clips|Brooch|Earmuffs|Cartier-inspired love bracelet|Cartier-inspired nail bracelet|Van Cleef-inspired clover necklace|Van Cleef-inspired clover bracelet|Tiffany-inspired diamond studs|Tiffany-inspired tennis bracelet|Bulgari-inspired sculptural ring|Bulgari-inspired serpent bracelet|David Yurman-inspired cable bracelet|David Yurman-inspired signet ring|Rolex-inspired luxury watch|Cartier-inspired dress watch|Audemars Piguet-inspired sports watch|Patek Philippe-inspired dress watch|Diamond Cuban link chain|Diamond tennis necklace|Diamond grillz|Gold Cuban link bracelet|Designer cufflinks|Diamond pinky ring|Chanel-inspired pearl necklace|Gucci-inspired sunglasses|Versace-inspired sunglasses|Dior-inspired sunglasses|Prada-inspired sunglasses|Louis Vuitton-inspired belt|Hermès-inspired silk scarf|Hermès-inspired leather belt",[],"chips"],
-  ["gear","Handbags, luggage, work & tech","Work tote|Crossbody bag|Clutch|Satchel|Leather briefcase|" +
+  ["gear","Bags, work & tech","Work tote|Crossbody bag|Clutch|Satchel|Leather briefcase|" +
     "Messenger bag|Travel backpack|Duffel bag|Garment bag|Carry-on luggage|Passport holder|" +
     "Umbrella|Notebook|Planner|Pen|Laptop sleeve|Laptop|Tablet|Phone|Phone case|" +
-    "Headphones|Earbuds case|Camera|Coffee tumbler|Chanel-inspired quilted chain bag|Hermès-inspired structured top-handle bag|Dior-inspired saddle bag|Louis Vuitton-inspired travel duffel|Gucci-inspired shoulder bag|Fendi-inspired baguette bag|Prada-inspired nylon crossbody|Bottega Veneta-inspired woven clutch|Saint Laurent-inspired evening bag|Goyard-inspired travel tote|Montblanc-inspired leather briefcase|Designer leather wallet|"+[...HANDBAGS,...TRAVEL_BAGS].join("|"),[],"chips"],
+    "Headphones|Earbuds case|Camera|Coffee tumbler|Chanel-inspired quilted chain bag|Hermès-inspired structured top-handle bag|Dior-inspired saddle bag|Louis Vuitton-inspired travel duffel|Gucci-inspired shoulder bag|Fendi-inspired baguette bag|Prada-inspired nylon crossbody|Bottega Veneta-inspired woven clutch|Saint Laurent-inspired evening bag|Goyard-inspired travel tote|Montblanc-inspired leather briefcase|Designer leather wallet",[],"chips"],
   ["designer","Fashion influence","None|Original luxury|Bespoke tailoring|Vintage couture|" +
     "Gucci|Fendi|Louis Vuitton|Chanel"],
   ["useMark","Use an authorized designer mark asset","",false,"check",
@@ -1988,13 +1749,6 @@ function readSaved() {
   catch { return {}; }
 }
 const saved = readSaved();
-const DISPLAY_MODES=new Set(["regular","day","night"]);
-let uiTheme=DISPLAY_MODES.has(saved.uiTheme)?saved.uiTheme:"regular";
-let promptHistory=(Array.isArray(saved.promptHistory)?saved.promptHistory:[]).filter(h=>
-  h&&typeof h.id==="string"&&typeof h.prompt==="string"&&typeof h.caption==="string"&&
-  typeof h.at==="number"&&Number.isFinite(h.at)&&h.at>0&&h.at<8640000000000000).slice(0,3);
-let historySessionOnly=false;
-let promptHistorySerial=0;
 let presets = saved.presets || [], favorites = saved.favorites || [];
 let locks = saved.locks || {}, cards = [], recent = [];
 // Alpha Phi Alpha remains in the manual organization menu only.
@@ -2024,7 +1778,7 @@ function menuHas(s,key,value){return menuPicks(s,key).includes(value)}
 function defaultChoice(f,s,opts=options(f,s)){
   return [DEFAULTS[f.key],f.def,opts[0]].find(v=>opts.includes(v));
 }
-const FIXED_MENUS=new Set(["framing","org","holiday","mode","gesture","hairMenu","letterTarget",
+const FIXED_MENUS=new Set(["org","holiday","mode","gesture","hairMenu","letterTarget",
   "textMode","orient","bg","print","greekScope","ornamentOutput","ornamentScene","ornamentArt",
   "ornamentArt","ornamentText","ornamentSize","ornamentPpi","ornamentGreek","ornamentAccentPlace",
   "cardFormat","cardPrintLayout","bottleFormat","ornamentProductPlacement","productBackground"]);
@@ -2032,8 +1786,7 @@ function genericCustom(f) {
   return ["select","chips"].includes(f.kind)&&!FIXED_MENUS.has(f.key)&&!OWN_CUSTOM[f.key];
 }
 function options(f,s) {
-  // Wardrobe groups organize the checklist without hiding explicit choices.
-  const list=rawOptions(f,s);
+  const list=typeof f.options==="function" ? f.options(s) : f.options ? split(f.options) : [];
   return [...new Set(genericCustom(f)?[...list,"Custom"]:list)];
 }
 function hasCustom(s,key) {
@@ -2060,7 +1813,6 @@ function normalize(s) {
   if(!SETTING_MENU.includes(s.scene))s.scene=LEGACY_SETTINGS[s.scene]||DEFAULTS.scene;
   for(const key of ["bg","light","camera"])delete s[key];
   s.variationCount=Math.max(1,Math.min(5,Math.round(Number(s.variationCount)||5)));
-  s.batchCharacterMode=s.batchCharacterMode==="varied"?"varied":"consistent";
   if(!s.customs||typeof s.customs!=="object"||Array.isArray(s.customs))s.customs={};
   for(const k of Object.keys(s.customs)){
     if(!FIELDS[k]||!genericCustom(FIELDS[k])||typeof s.customs[k]!=="string")delete s.customs[k];
@@ -2127,16 +1879,6 @@ function normalize(s) {
   for(const k of Object.keys(s.menuPicks)){
     if(!isVariantMenu(FIELDS[k],s)||!Array.isArray(s.menuPicks[k]))delete s.menuPicks[k];
   }
-  if(Array.isArray(s.accessories)){
-    const priorFootwear={"Knee boots":"Knee-high boots",Loafers:"Classic loafers"};
-    const oldShoes=s.accessories.filter(v=>Object.hasOwn(priorFootwear,v)).map(v=>priorFootwear[v]);
-    if(oldShoes.length){
-      const shoes=[...new Set([...menuPicks(s,"footwear").filter(v=>v&&!exclusivePicks.has(v)),...oldShoes])];
-      s.footwear=shoes[0];
-      if(shoes.length>1)s.menuPicks.footwear=shoes;
-      s.accessories=s.accessories.filter(v=>!Object.hasOwn(priorFootwear,v));
-    }
-  }
   if(!womenInCast(s)){
     s.makeup="None";
     delete s.menuPicks.makeup;
@@ -2181,11 +1923,8 @@ let starter=saved.starter&&typeof saved.starter==="object"?{
 }:null;
 let state=normalize(starter?blankProjectSettings():{...clone(DEFAULTS),...saved.state});
 function persist() {
-  try {
-    localStorage.setItem(STORE,JSON.stringify({state:starter?null:state,starter,locks,presets,favorites,
-      organizationShuffleHistory,uiTheme,promptHistory}));
-    historySessionOnly=false;
-  }catch { historySessionOnly=true; }
+  try {localStorage.setItem(STORE,JSON.stringify({state:starter?null:state,starter,locks,presets,favorites,organizationShuffleHistory}));}
+  catch { /* The app continues in session if storage is disabled. */ }
 }
 function status(t) {$("status").textContent=t; $("resultNotice").textContent=t}
 function node(tag, text, attrs={}) {
@@ -2227,17 +1966,16 @@ const CHOICE_LABELS={
   "Attached to type":"On the letters","Near character":"Near the character",
   "Background décor":"Around the scene","Standalone cutout":"Separate cutout",
   "Minimal":"A few","Balanced":"Some","Layered":"A lot",
-  "Off":"None","Use my reference":"Use a hand-sign photo (optional)"
+  "Off":"None","Use my reference":"Use my hand-sign photo"
 };
 function labelFor(f,v) {
   if(f.key==="org")return v+" · "+ORG[v][0];
-  if(f.key==="ratio"&&v==="Auto")return "Auto (match framing)";
   if(f.key==="motifs"&&multiOrg(state)){
     const owners=motifOwners(state,v);
     if(owners.length)return v+" · "+owners.join(" / ");
   }
   if(f.key==="gesture"&&v==="Built in")return multiOrg(state)?"All selected organizations’ hand signs":GESTURES[state.org][0];
-  if(f.key==="gesture"&&v==="Use my reference"&&multiOrg(state))return "Use optional photos (built-in signs for the rest)";
+  if(f.key==="gesture"&&v==="Use my reference"&&multiOrg(state))return "Use my references (built-in signs for the rest)";
   if(f.key==="features"&&v==="Beauty mark"&&menInCast(state))return "Beauty mark (women only)";
   return CHOICE_LABELS[v]||v;
 }
@@ -2358,25 +2096,19 @@ function entryFor(f) {
 }
 function groupedChoices(f,s){
   const values=options(f,s), sections=f.key==="ornamentStyle"?ORNAMENT_STYLE_GROUPS:WARDROBE_CHECKBOX_SECTIONS[f.key];
-  if(WARDROBE_AUDIENCE_KEYS.has(f.key))return wardrobeRows(f.key,values);
   if(f.key==="ornamentStyle")return [
     {value:"Surprise Me",heading:""},
-    ...Object.entries(ORNAMENT_STYLE_GROUPS).flatMap(([heading,styles])=>alphaSort(styles).map((value,i)=>({value,heading:i===0?heading:""}))),
+    ...Object.entries(ORNAMENT_STYLE_GROUPS).flatMap(([heading,styles])=>styles.map((value,i)=>({value,heading:i===0?heading:""}))),
     {value:"Custom",heading:"Your own choice"}
   ];
-  if(!sections){
-    const fixed=["ratio","orient","org","mode","cast","gesture","ornamentOutput","ornamentArt","print","ornamentPpi"];
-    const first=["None","Automatic framing","Auto","Artist choice","Surprise Me","Match the art style"];
-    const ordered=fixed.includes(f.key)?values:[...first.filter(v=>values.includes(v)),...alphaSort(values.filter(v=>!first.includes(v)&&v!=="Custom")),...(values.includes("Custom")?["Custom"]:[])];
-    return ordered.map(value=>({value,heading:""}));
-  }
+  if(!sections)return values.map(value=>({value,heading:""}));
   const remaining=new Set(values.filter(v=>v!=="None"&&v!=="Custom"));
   const choices=values.includes("None")?[{value:"None",heading:""}]:[];
   for(const [heading,items] of Object.entries(sections)){
-    const picked=alphaSort(items.filter(v=>remaining.delete(v)));
+    const picked=items.filter(v=>remaining.delete(v));
     picked.forEach((value,i)=>choices.push({value,heading:i===0?heading:""}));
   }
-  for(const value of alphaSort(remaining))choices.push({value,heading:""});
+  for(const value of remaining)choices.push({value,heading:""});
   if(values.includes("Custom"))choices.push({value:"Custom",heading:"Your own choice"});
   return choices;
 }
@@ -2410,10 +2142,6 @@ function organizationMenu(view,rootId){
   }
   return d;
 }
-function selectedCaption(values,empty){
-  const labels=values.filter(Boolean);
-  return labels.length>2?labels.slice(0,2).join(" · ")+" + "+(labels.length-2)+" more":labels.join(" · ")||empty;
-}
 function buildField(key) {
   if(key==="org"){
     const w=node("div",undefined,{class:"field","data-field":"org"});
@@ -2446,10 +2174,10 @@ function buildField(key) {
       if(!input.isConnected)return;
       if(input.open)openPicklists.add(key);else openPicklists.delete(key);
     });
-    const selection=selectedCaption(checked.map(value=>labelFor(f,value)),"Choose one");
+    const selection=checked.length>1?checked.length+" checked":labelFor(f,checked[0]);
     const summary=node("summary",label+" · "+selection);
     const row=node("div",undefined,{class:"chips",role:"group","aria-label":label});
-    input.append(summary,node("p",key==="ratio"?"Choose a canvas ratio, or use Auto (match framing) to use the suggested ratio for each shot.":key==="framing"?"Choose what the camera includes. Check multiple crops for variations. Set Picture shape to Auto to pair each crop with a suggested ratio.":variant?"Check any options you want to see across separate prompts.":"Check one for this project.",
+    input.append(summary,node("p",variant?"Check any options you want to see across separate prompts.":"Check one for this project.",
       {class:"menu-note"}),row);
     for(const [i,{value:v,heading}] of groupedChoices(f,state).entries()){
       if(heading)row.append(node("span",heading,{class:"checkbox-category"}));
@@ -2494,7 +2222,7 @@ function buildField(key) {
       if(!input.isConnected)return;
       if(input.open)openPicklists.add(key);else openPicklists.delete(key);
     });
-    const title=()=>label+" · "+selectedCaption(state[key].map(value=>labelFor(f,value)),"Choose any");
+    const title=()=>label+" ("+(state[key].length?state[key].length+" selected":"choose any")+")";
     const summary=node("summary",title());
     const row=node("div",undefined,{class:"chips",role:"group","aria-label":label});
     input.append(summary,row);
@@ -2591,7 +2319,7 @@ function fileSlot(host,key,title,org=state.org){
 function styleChecks(){
   const field=node("div",undefined,{class:"style-grid"});
   const groups={"Style options":STYLE_SPECIAL,
-    ...Object.fromEntries(Object.entries(STYLE_GROUPS).map(([k,v])=>[k,alphaSort(Object.keys(v))]))};
+    ...Object.fromEntries(Object.entries(STYLE_GROUPS).map(([k,v])=>[k,Object.keys(v)]))};
   let i=0;
   for(const [name,styles] of Object.entries(groups)){
     const box=node("fieldset");
@@ -2664,20 +2392,17 @@ function renderCharacterEditors(){
   host.replaceChildren(...roster.map(c=>{
     const id="character-profile-"+c.i;
     const d=node("details",undefined,{id,class:"character-profile"});
-    d.open=opens.has(id)||(c.i===1&&!host.childElementCount);
+    d.open=opens.has(id);
     const {key,profile,org,gender}=c;
     const activeSign=org&&handSignMode(state)!=="Off"&&!signOrgs.has(org);
     if(activeSign)signOrgs.add(org);
     d.append(node("summary","Character "+c.i+(org?" · "+org:" · Guest")),
       node("p",(org?ORG[org][0]+" · "+ORG[org][3]:"Not an organization member")+
         (activeSign?" · "+GESTURES[org][0]:" · Relaxed hands"),{class:"help profile-identity"}));
-    for(const [title,fields] of PROFILE_GROUPS){
-      const visible=fields.filter(field=>profileMenuRows(state,c,field).length);
-      if(!visible.length)continue;
-      const grid=node("div",undefined,{class:"grid"});
-      for(const field of visible)grid.append(node("div",undefined,{id:id+"-"+field,class:"field"}));
-      d.append(node("h3",title,{class:"profile-step"}),grid);
-    }
+    const grid=node("div",undefined,{class:"grid"});
+    for(const field of Object.keys(PROFILE_OPTIONS))
+      grid.append(node("div",undefined,{id:id+"-"+field,class:"field"}));
+    d.append(grid);
     const areaId=id+"-details", area=node("textarea",undefined,{id:areaId,maxlength:"300",rows:"2",
       placeholder:"e.g. Satin varsity jacket, white loafers, and one gold chain"});
     area.value=profile.details||"";
@@ -2693,41 +2418,16 @@ function renderCharacterEditors(){
     return d;
   }));
   // Build each checkbox menu after its host is attached to the page.
-  for(const c of roster)for(const [field,[label]] of Object.entries(PROFILE_OPTIONS)){
+  for(const c of roster)for(const [field,[label,values]] of Object.entries(PROFILE_OPTIONS)){
     const id="character-profile-"+c.i+"-"+field;
-    const rows=profileMenuRows(state,c,field);
-    const persistChoice=value=>{
+    singleChoiceMenu(id,label,["",...values].map(value=>[value,value||PROFILE_SHARED]),c.profile[field]||"",value=>{
       const entry=state.characterProfiles[c.key]??={};
-      if(Array.isArray(value)?value.length:Boolean(value))entry[field]=value;else delete entry[field];
+      if(value)entry[field]=value;else delete entry[field];
       if(!Object.keys(entry).length)delete state.characterProfiles[c.key];
-      persist();renderSummary();
-    };
-    if($(id))profileChecklist(id,label,rows,c.profile[field],persistChoice,field==="accessories");
+      persist();renderCharacterEditors();renderSummary();
+      $(id)?.querySelector("summary")?.focus({preventScroll:true});
+    });
   }
-}
-function profileChecklist(id,label,rows,initial,onPick,combine){
-  const host=$(id);
-  const d=node("details",undefined,{class:"pick-list checkbox-menu"});
-  const summary=node("summary");
-  const row=node("div",undefined,{class:"chips",role:"group","aria-label":label});
-  const chosen=Array.isArray(initial)?initial:initial?[initial]:[];
-  const boxes=[];
-  const refresh=()=>{
-    const values=boxes.filter(chk=>chk.checked).map(chk=>chk.value);
-    summary.textContent=label+" · "+selectedCaption(values,PROFILE_SHARED);
-    return combine||values.length>1?values:values[0]||"";
-  };
-  for(const [i,{value,heading}] of rows.entries()){
-    if(heading)row.append(node("span",heading,{class:"checkbox-category"}));
-    const boxId=id+"-"+i, wrap=node("label",undefined,{for:boxId,class:"chip"});
-    const chk=node("input",undefined,{type:"checkbox",id:boxId,value});
-    chk.checked=chosen.includes(value);boxes.push(chk);
-    chk.addEventListener("change",()=>onPick(refresh()));
-    wrap.append(chk,document.createTextNode(value));row.append(wrap);
-  }
-  refresh();
-  d.append(summary,node("p",combine?"Checked items may appear together on this character.":"Check multiple to vary this character across prompts. Uncheck all to use shared settings.",{class:"menu-note"}),row);
-  host.replaceChildren(d);
 }
 function renderStarter(){
   $("characterLineup").hidden=true;
@@ -2744,8 +2444,7 @@ function renderStarter(){
   $("identity").replaceChildren();
   $("handPhoto").replaceChildren();
   $("advanced").replaceChildren();
-  $("batchCharacterControl").hidden=true;
-  renderChoiceReview();
+  $("settings").replaceChildren();
   $("openOrnaments").hidden=starter.mode===ORNAMENT_MODE;
   $("ornamentPrintPrep").hidden=true;
   $("dtfNotice").hidden=true;
@@ -2770,30 +2469,23 @@ function chooseStart(key,value){
 }
 function renderForm() {
   const waiting=Boolean(starter);
-  $("designJump").hidden=waiting;
   for(const id of ["identity","designSection","outputArea","variations"])$(id).hidden=waiting;
   for(const id of ["generate","exportJson","savePreset"])$(id).disabled=waiting;
   if(waiting){renderStarter();return}
   $("quick").replaceChildren(...GROUPS.Quick.filter(k=>fieldVisible(state,k,"Quick")).map(buildField));
   $("handPhoto").replaceChildren();
-  if(FIELDS.gesture.rule(state)&&handSignMode(state)==="Use my reference"){
-    $("handPhoto").append(node("p","No upload needed. The generator uses the built-in hand sign unless you add a photo here.",{class:"help"}));
+  if(FIELDS.gesture.rule(state)&&handSignMode(state)==="Use my reference")
     for(const org of selectedOrgs(state))fileSlot($("handPhoto"),"gesture",
-      "Optional photo for "+org+"’s hand sign",org);
-  }
+      multiOrg(state)?"Optional reference for "+org+"’s hand sign":"Add your hand-sign photo",org);
   renderStyles();
   renderCharacterEditors();
   $("wardrobePanel").hidden=!hasCast(state);
-  $("wardrobeHint").textContent="To dress people separately, use Individual Characters above. This optional wardrobe is only for choices left blank there. "+(multiOrg(state)?
+  $("wardrobeHint").textContent=(multiOrg(state)?
     "Choose a Greek-letter garment to use each featured member’s own letters. ":
-    "Choose a Greek-letter garment to put "+state.org+" on the outfit. ")+"Open any checklist to see the full wardrobe. Choices are alphabetized within men’s, women’s, and shared groups. Check multiple outfits, dresses, bottoms, belts or shoes to vary the looks. Checked jewelry and accessories can be worn together. "+
+    "Choose a Greek-letter garment to put "+state.org+" on the outfit. ")+"Check multiple outfits, dresses or bottoms to vary the looks, and stack selected jewelry pieces together. "+
     "If you pick both a dress and separates, they appear in different prompts. "+
     "For clothing letters without a headline, use Words, letters & colors.";
   $("wardrobeControls").replaceChildren(...GROUPS.Wardrobe.filter(k=>FIELDS[k].rule(state)).map(buildField));
-  $("wardrobeExtras").replaceChildren(...GROUPS["Clothes, accessories & gifts"]
-    .filter(k=>fieldVisible(state,k,"Clothes, accessories & gifts")).map(buildField));
-  $("wardrobeMark").replaceChildren();
-  if(FIELDS.useMark.rule(state)&&state.useMark)fileSlot($("wardrobeMark"),"mark","Add your logo file");
   $("backgroundPanel").hidden=!canSetBackground(state);
   $("backgroundControls").replaceChildren(...GROUPS.Background.filter(k=>FIELDS[k].rule(state))
     .map(buildField));
@@ -2806,7 +2498,7 @@ function renderForm() {
   const opens=new Set([...$("advanced").querySelectorAll("details[open]")].map(x=>x.dataset.name));
   $("advanced").replaceChildren();
   for(const [name,keys] of Object.entries(GROUPS)) {
-    if(["Quick","Wardrobe","Clothes, accessories & gifts","Background","Character styles","Letter stage","Elements"].includes(name))continue;
+    if(["Quick","Wardrobe","Background","Character styles","Letter stage","Elements"].includes(name))continue;
     const fields=keys.filter(k=>fieldVisible(state,k,name));
     if(!fields.length)continue;
     const d=node("details",undefined,{"data-name":name});
@@ -2837,6 +2529,10 @@ function renderForm() {
     if(name==="Ornament print size"){
       d.append(node("p","",{id:"ornamentTarget","aria-live":"polite"}),
         node("p","300 PPI is a good starting point. Use 600 or 800 when your printer calls for it and the original art has enough pixels. For UV DTF, enter the transfer artwork size, not the diameter of the ornament. For product print, match the supplier’s template.",{class:"help"}));
+    }
+    if(name==="Clothes, accessories & gifts"&&FIELDS.useMark.rule(state)&&state.useMark){
+      const b=node("div",undefined,{class:"grid ref-preview"});fileSlot(b,"mark","Add your logo file");
+      d.append(b);
     }
     $("advanced").append(d);
   }
@@ -2914,75 +2610,8 @@ function renderSummary(){
       (handSignMode(state)!=="Off"?" · "+GESTURES[org][0]:""),{class:"help"}));
     return entry;
   }));
-  renderChoiceReview();
+  $("settings").replaceChildren(...summaryRows(state).map(([l,v])=>node("p",l+" — "+v)));
   syncOrnamentPrint();
-}
-function reviewValue(key){
-  const f=FIELDS[key];
-  if(key==="org")return selectedOrgs(state).map(org=>labelFor(f,org)).join(" · ");
-  if(f.kind==="check")return state[key]?"Yes":"No";
-  if(key==="cast")return labelFor(f,effectiveCast(state));
-  if(key==="gesture")return labelFor(f,handSignMode(state));
-  if(f.kind==="select"&&key!=="style")return [...new Set(menuPicks(state,key))].filter(Boolean).map(value=>
-    value==="Custom"&&genericCustom(f)?customFor(state,key)||"Custom (not entered)":labelFor(f,value)).join(" · ");
-  return describe(f,state);
-}
-function renderChoiceReview(){
-  const host=$("settings"),peek=$("choicePeek"),notice=$("choiceReviewNotice");
-  const essentials=[
-    ["Organization",starter?(starter.org?selectedOrgs(starter).map(org=>labelFor(FIELDS.org,org)).join(" · "):""):orgMarks(state," · ")],
-    ["Holiday",starter?(starter.holiday||""):state.holiday==="Custom"?(state.occasionOther||state.occasion):state.holiday],
-    ["Design mode",starter?(starter.mode?labelFor(FIELDS.mode,starter.mode):""):labelFor(FIELDS.mode,state.mode)]
-  ];
-  peek.replaceChildren(...essentials.map(([label,value])=>node("span",label+": "+(value||"Not picked"),{class:"choice-pill"})));
-  const panel=(title,rows)=>{
-    const dl=node("dl");
-    for(const [label,value,optional] of rows){
-      const line=node("div",undefined,{class:"choice-row"});
-      line.append(node("dt",label),node("dd",value||(optional?"None selected":"Not picked"),
-        value?{}:{class:"not-picked"}));dl.append(line);
-    }
-    const el=node("div",undefined,{class:"review-group"});
-    el.append(node("h3",title),dl);return el;
-  };
-  if(starter){notice.textContent="Choose an organization, a holiday, and a design mode to begin.";host.replaceChildren(panel("Start here",essentials));return}
-  const issue=validate(state,refsFor(state));
-  notice.textContent=issue?"Before generating: "+issue:"";
-  essentials[0][1]=reviewValue("org");
-  const first=[...essentials,["Number of prompts",String(state.variationCount)]];
-  if(hasCast(state)&&state.variationCount>1)first.push(["Characters across variations",
-    state.batchCharacterMode==="varied"?"Character variation":"Consistent character"]);
-  const outputs= isOrnament(state)?(ornamentFaceDesign(state)?ornamentText(state):""):usesType(state)?typeText(state):"";
-  if(outputs)first.push(["Exact wording",outputs]);
-  else if(!isOrnament(state)&&usesType(state)&&state.textMode==="Custom exact")
-    first.push(["Exact wording","",false]);
-  const groups=[panel("At a glance",first)];
-  const shown=new Set(["org","holiday","mode"]);
-  const nice={Quick:"Framing and characters",Wardrobe:"Default wardrobe",Elements:"Holiday elements"};
-  for(const [name,fields] of Object.entries(GROUPS)){
-    const rows=[];
-    for(const key of fields){
-      if(shown.has(key)||!fieldVisible(state,key,name))continue;
-      shown.add(key);
-      const f=FIELDS[key],v=reviewValue(key);
-      if(v||["decor","motifs","extras"].includes(key))rows.push([FIELD_LABELS[key]||f.label,v,true]);
-    }
-    if(rows.length)groups.push(panel(nice[name]||name,rows));
-  }
-  if(isOrnament(state))groups.push(panel("Ornament motifs",[["Greek motifs",reviewValue("motifs"),true]]));
-  const cast=numberedCharacters(state);
-  if(cast.length){
-    const castPanels=cast.map(c=>panel("Character "+c.i+(c.org?" · "+c.org:""),
-      Object.keys(c.profile).length?Object.entries(c.profile).map(([key,value])=>[
-        PROFILE_OPTIONS[key]?.[0]||"Custom details",Array.isArray(value)?value.join(" · "):String(value),true
-      ]):[["Individual changes","None selected. Uses the shared settings."]]));
-    groups.splice(1,0,...castPanels);
-  }
-  const files=refsFor(state);
-  const attached=Object.entries(files).flatMap(([key,v])=>key==="gestures"?
-    Object.entries(v).map(([o,name])=>[o+" hand-sign photo",name]):[[key==="gesture"?"Hand-sign photo":"Wardrobe logo",v]]);
-  if(attached.length)groups.push(panel("Files selected",attached));
-  host.replaceChildren(...groups);
 }
 function refsFor(s) {
   const names=Object.fromEntries(Object.entries(refs[s.org]||{}).map(([k,v])=>[k,v.name]));
@@ -2995,13 +2624,11 @@ function refsFor(s) {
 const lookalike={Α:"A",Β:"B",Ζ:"Z",Ι:"I",Κ:"K",Ο:"O",Ρ:"P",Τ:"T",Χ:"X"};
 function validateGreekSelection(s,text){
   const selected=selectedOrgs(s);
-  // A Greek look-alike must be its own token, not part of a name such as MAKAYLA.
-  const words=new Set(text.match(/[\p{L}\p{M}]+/gu)||[]);
   for(const k of Object.keys(ORG)){
     if(!selected.includes(k)&&text.includes(k))return "Use only the checked organizations ("+orgMarks(s)+") on this canvas.";
     const variants=[...k].reduce((a,c)=>a.flatMap(p=>
       lookalike[c]?[p+c,p+lookalike[c]]:[p+c]),[""]).filter(x=>x!==k);
-    if(variants.some(x=>words.has(x)))return "Use exact Greek Unicode for "+k+".";
+    if(variants.some(x=>text.includes(x)))return "Use exact Greek Unicode for "+k+".";
   }
   if(/ΔΣΦ|ΩΦΨ|ΨΩΦ|ΨΦΩ|ΦΩΨ|ΦΨΩ/u.test(text))return "Correct the Greek letter order.";
   if(selected.some(org=>text.split(org).length>2))return "Enter each organization’s Greek lockup only once in the headline.";
@@ -3030,7 +2657,7 @@ function validate(s,r={}){
     if(Math.abs((+s.width / +s.heightIn)/(rr[0]/rr[1])-1)>.02)
       return "Print dimensions and canvas ratio must match. Adjust either before generating.";
   }
-  if(FIELDS.styleOther.rule(s)&&!s.styleOther.trim()&&numberedCharacters(s).some(c=>!c.profile.artStyle))
+  if(FIELDS.styleOther.rule(s)&&!s.styleOther.trim())
     return "Describe your custom character style or uncheck Custom.";
   for(const [key,other] of [["hair","hairOther"],
     ["outfit","outfitOther"],["finish","finishOther"],["scene","sceneOther"],
@@ -3040,6 +2667,8 @@ function validate(s,r={}){
   }
   if(s.holiday==="Custom"&&s.occasion==="Custom"&&!s.occasionOther.trim())
     return "Enter the custom occasion.";
+  const handError=validateHandSigns(s,r);
+  if(handError)return handError;
   for(const f of Object.values(FIELDS)){
     if(genericCustom(f)&&f.rule(s)&&hasCustom(s,f.key)&&!customFor(s,f.key))
       return "Type your custom choice for "+(FIELD_LABELS[f.key]||f.label)+".";
@@ -3048,7 +2677,7 @@ function validate(s,r={}){
   return "";
 }
 function swappedRatio(s) {
-  let v=s.ratio==="Auto"?(hasCast(s)?FRAME_RULES[s.framing]?.[0]||"4:5":"4:5"):s.ratio==="Custom"?s.ratioOther.replace(/\s/g,""):s.ratio==="US Letter"?
+  let v=s.ratio==="Custom"?s.ratioOther.replace(/\s/g,""):s.ratio==="US Letter"?
     "8.5:11":s.ratio;
   const [a,b]=v.split(":").map(Number);
   if((s.orient==="Landscape"&&a<b)||(s.orient==="Portrait"&&a>b))
@@ -3063,20 +2692,15 @@ function describeKeys(s,keys){
     .map(k=>(FIELD_LABELS[k]||FIELDS[k].label)+": "+pickedValues(s,k).join(", ")).join("; ");
 }
 function compose(s,r={}){
-  const variationDetail=(s.holdBatchPalette?batchPalette(s):"")+coordinatedVariationPrompt(s)+(s.cohesiveDetail?"\n\nFINISH VARIATION — "+s.cohesiveDetail:"");
-  if(isOrnament(s))return composeOrnament(s,r)+variationDetail;
+  if(isOrnament(s))return composeOrnament(s,r);
   const o=ORG[s.org], text=typeText(s), character=hasCast(s);
   const gesture=handSignMode(s);
   const castSize=effectiveCast(s);
   const signs=jointHandSigns(s,r,character&&s.role!=="Guest only");
   const style=s.styleVariant || s.style[0];
-  const lineup=character?numberedCharacters(s):[];
-  const hasIndividualStyles=lineup.some(c=>Boolean(c.profile.artStyle));
-  const useSharedStyle=!hasIndividualStyles||lineup.some(c=>!c.profile.artStyle);
-  const rosterStyles=lineup.map(c=>c.profile.artStyle||style);
-  const coloring=character&&rosterStyles.length>0&&rosterStyles.every(value=>value==="3D Coloring Page");
-  const cartoon=character&&rosterStyles.length>0&&rosterStyles.every(value=>CARTOON_STYLES.has(value));
-  const photoFinishOnCartoon=rosterStyles.some(value=>CARTOON_STYLES.has(value))&&PHOTO_FINISHES.has(s.render);
+  const coloring=character&&style==="3D Coloring Page";
+  const cartoon=character&&CARTOON_STYLES.has(style);
+  const photoFinishOnCartoon=cartoon&&PHOTO_FINISHES.has(s.render);
   const count=text?selectedOrgs(s).filter(org=>text.includes(org)).length:0;
   const scale=scaleFor(s);
   const stage=canStageLetters(s)&&Boolean(text)&&["Oversized 3D","Monumental 3D"].includes(scale);
@@ -3133,21 +2757,19 @@ function compose(s,r={}){
       "Seamless Patterns":"Build a tile that repeats seamlessly on all four edges. "+
         "If text was selected, put just one readable instance in the source tile."
     }[s.mode]),
-    "OVERALL LOOK — "+(s.direction==="Surprise Me"?"Contemporary, with no added period styling":valueFor(s,"direction"))+". "+
+    "OVERALL LOOK — "+valueFor(s,"direction")+". "+
       "Visual boldness: "+valueFor(s,"detail")+(BOLDNESS[s.detail]?" — "+BOLDNESS[s.detail]:"")+"."
     +(coloring||!pictureFinish||s.render==="Match the art style"?"":photoFinishOnCartoon?
-      " Keep illustrated characters’ faces and bodies stylized. A photo-like finish may affect clothing, props, lettering, and only the characters explicitly assigned realistic styles.":
+      " Use realistic shine on clothes, props and letters only. Keep the face and body cartoon-styled.":
       " Picture finish: "+pictureFinish+(RENDER_LOOKS[s.render]?" — "+RENDER_LOOKS[s.render]:"")+".")
     +(coloring?"":" Use styled contrast, dimensional shadows and selective highlights. "+
       "Keep a clear main subject and give fabrics, metal and other surfaces visibly different textures.")
   ];
   if(character){
-    if(hasIndividualStyles)blocks.push("INDIVIDUAL ART STYLES — Follow each numbered character’s art style independently. Keep different styles visibly distinct in one cohesive scene. Shared art styling never overrides an individual character’s art style.");
-    const styleHeading=hasIndividualStyles?"SHARED STYLE FOR CHARACTERS WITHOUT AN INDIVIDUAL CHOICE — ":"CHARACTER ART STYLE — ";
-    if(useSharedStyle&&style==="Custom")blocks.push(styleHeading+s.styleOther.trim()+
+    if(style==="Custom")blocks.push("CHARACTER ART STYLE — "+s.styleOther.trim()+
       ". Give the figure dimensional form and depth.");
-    else if(useSharedStyle&&STYLE_NAMES[style])blocks.push(styleHeading+style+": "+
-      STYLE_NAMES[style]+(CARTOON_STYLES.has(style)?". Keep the specific facial shapes and proportions of this style, "+
+    else if(STYLE_NAMES[style])blocks.push("CHARACTER ART STYLE — "+style+": "+
+      STYLE_NAMES[style]+(cartoon?". Keep the specific facial shapes and proportions of this style, "+
         "even when the expression is relaxed. Preserve the adult identity and skin tone. "+
         "Use a stylized face without visible pores or a live-action look. Do not trade the specified "+
         "look for a generic 3D character.":". Let this style guide the overall rendering and proportions."));
@@ -3161,14 +2783,16 @@ function compose(s,r={}){
       ...(on(s.makeup)?["Makeup & lashes: "+valueFor(s,"makeup")]:[]),
       ...(s.features.includes("Beauty mark")?["Add one beauty mark"]:[])
     ]:[];
-    let pose=usingLetterPose(s)?valueFor(s,"letterInteraction"):s.pose==="Surprise Me"?"Relaxed stance facing the camera":valueFor(s,"pose");
+    let pose=usingLetterPose(s)?valueFor(s,"letterInteraction"):valueFor(s,"pose");
     if(pose==="Kneel"&&s.motifs.includes("French toy poodle"))pose="Kneel to greet the poodle";
     const letterGrip=gesture==="Off"&&usingLetterPose(s)&&
       ["Climb on a letter","Hug a letter"].includes(s.letterInteraction);
     let hands=letterGrip?"Show natural hands in contact with the letter.":
       "Hand sign off. Use relaxed, anatomically natural hands.";
     if(!letterGrip&&gesture==="Off"&&on(s.handPlacement))hands+=" Hands: "+valueFor(s,"handPlacement")+". If it conflicts with the chosen pose, follow the pose.";
-    if(gesture!=="Off")hands=handSignDirection(s,r,s.org);
+    if(!letterGrip&&gesture==="Use my reference")hands="Use hand reference "+r.gesture+
+      "; match palm front/back, finger placement and viewing angle exactly.";
+    if(!letterGrip&&gesture==="Built in")hands=GESTURES[s.org][0]+": "+GESTURES[s.org][1];
     if(signs)hands=s.role==="Guest only"?"Use relaxed, anatomically natural hands on all guests.":
       "Follow the individual hand-sign assignments below. Keep each required hand sign clearly visible, even if that requires adapting the pose.";
     blocks.push("CHARACTER & POSE — "+(CHOICE_LABELS[castSize]||castSize)+"; "+cast+"; age "+valueFor(s,"age")+
@@ -3181,12 +2805,7 @@ function compose(s,r={}){
     if(cosmeticFeatures.length)blocks.push("WOMEN’S STYLING ONLY — "+cosmeticFeatures.join(". ")+".");
     if(menInCast(s))blocks.push("MEN’S APPEARANCE — "+MALE_APPEARANCE);
   }
-  if(character){
-    const camera=FRAME_RULES[s.framing]?.[1];
-    if(camera)blocks.push("CAMERA FRAMING — "+s.framing+". "+camera+" This framing determines what is visible. Do not widen the crop just to show shoes, long hems or other details outside the selected frame; keep required hands and wording visible.");
-    blocks.push("CHARACTER PRIORITY — Apply each numbered character’s checked appearance, clothing and pose only to that character. Those individual choices override the matching shared settings; use shared settings only where that person has no separate choice. Never transfer facial features, clothes, art styles or hand signs between characters.");
-    blocks.push(characterLineupPrompt(s,r));
-  }
+  if(character)blocks.push(characterLineupPrompt(s,r));
   if(text||wearsGreek(s))blocks.push("LETTER VISIBILITY — "+LETTER_VISIBILITY);
   if(signs)blocks.push(signs);
   if(stage){
@@ -3240,11 +2859,11 @@ function compose(s,r={}){
       wear.push((specificWardrobe?"Outfit starting point: ":"Clothing: ")+
         (s.outfit==="Custom"?s.outfitOther.trim():s.outfit));
     if(dressLook)wear.push("Dress: "+valueFor(s,"dresses")+
-      ". Show the neckline, silhouette and hem only as the selected camera framing allows. Do not add separate pants, shorts or a skirt to this dress look");
+      ". Frame wide enough to show the neckline, silhouette and full hem. Do not add separate pants, shorts or a skirt to this dress look");
     if(!dressLook&&on(s.suits))wear.push("Suit or tailoring: "+valueFor(s,"suits"));
     if(!dressLook&&on(s.tops))wear.push("Top or layer: "+valueFor(s,"tops"));
     if(!dressLook&&on(s.bottoms))wear.push("Bottoms: "+valueFor(s,"bottoms")+
-      ". Show the waistband, silhouette and hem only as the selected camera framing allows");
+      ". Frame the character wide enough to show the waistband, silhouette and hem");
     if(wearsGreek(s)&&!(multiOrg(s)&&s.role==="Guest only")){
       const place=s.greekPlacement==="Artist choice"?"Across the chest":valueFor(s,"greekPlacement");
       const finish=valueFor(s,"greekFinish");
@@ -3285,7 +2904,6 @@ function compose(s,r={}){
       accessories:s.accessories.filter(v=>!jewelry.includes(v)&&!(on(s.belts)&&/\bbelt\b/i.test(v)))};
     const extras=describeKeys(wardrobeExtras,["outer","clothingLayers","clothingMaterial","footwear","accessories","gear","printMethod"]);
     if(extras)wear.push(extras);
-    if(pickedValues(s,"gear").some(isD9Travel))wear.push(d9LuggageNote(s.role==="Guest only"?[]:selectedOrgs(s)));
     if(on(s.designer)) {
       const styleGuide={"Gucci":"maximalist velvet and eclectic tailoring",
         "Fendi":"sculptural accessories and refined color-blocking",
@@ -3297,8 +2915,6 @@ function compose(s,r={}){
         r.mark+". Do not imply co-branding");
     }
     if(wear.length)blocks.push("OUTFIT & GEAR — "+wear.join(". ")+".");
-    const assignments=wardrobeContext(s,wardrobeExtras);
-    if(assignments)blocks.push(assignments);
   }
   if(text) {
     const english=FIELDS.englishType.rule(s)&&s.englishType!=="Match heading"?
@@ -3390,114 +3006,17 @@ function compose(s,r={}){
     ((character||signs)&&(text||wearsGreek(s))?" No body parts or footwear in front of the lettering.":"")+
     (cartoon?" No photorealistic face, live-action character or beauty-photography skin.":"")+
     (!(s.useMark&&r.mark&&FIELDS.useMark.rule(s))?" For designer-inspired shoes, jewelry and accessories, use recognizable design cues and premium materials without adding logos, wordmarks or faux monograms.":""));
-  return dtfPromptHeader(s)+blocks.join("\n\n")+variationDetail;
+  return dtfPromptHeader(s)+blocks.join("\n\n");
 }
-const BATCH_FIXED_COLOR_FIELDS=new Set(["productColor","ornamentBowColor","nailColor","hairColor","solid","shade1","shade2","accents"]);
-function batchPalette(s){
-  const identity=selectedOrgs(s).map(org=>org+" "+(s.shade&&org===s.org?"custom shades":ORG[org][3])+" ("+orgColors(s,org).join(", ")+")").join("; ");
-  return "\n\nCONSISTENT COLOR SCHEME — Keep the same color scheme across all variations: "+identity+
-    (s.accents?.trim()?"; selected accents: "+s.accents.trim():"")+
-    ". Keep the same color families and selected accents, not the exact same color placement. Swap dominant and accent colors on garments and lettering, and use light and dark tones within the palette. A small ivory or cream neutral can support the palette if compatible; never replace the organization colors. Recolor a conflicting named finish or outfit to fit. If this is a coloring page, keep the artwork unfilled and use the palette only for the separate color guide.";
-}
-const VARY = ["outfit","finish","ornamentFinish"];
-const BATCH_ID_FIELDS=new Set(["age","skin","undertone","eyes","brows","face","height","build","facialHair","features","mobility","hairColor","hairTexture"]);
-const BATCH_RECIPES=[
-  ["polished separates: a fitted knit layer and clean tailored bottoms", "Give the bottoms or main garment the first organization color; use the second color for the top, trim, or accessories.", "Lead with the first organization color on the letter faces; use the second on edges."],
-  ["soft collegiate layers, with chenille or cable-knit texture and relaxed tailoring", "Make the bottoms or main garment the second organization color, with the first on a visible layer or statement accessory.", "Reverse the color placement: second color on the letter faces and first on the edges."],
-  ["modern dressy daywear with a structured silhouette and matte fabric", "Use cream or ivory for the bottoms or main garment only if it works with the palette; keep both identity colors clearly visible in the other pieces.", "Use a light tone of the first color with deeper second-color accents and restrained highlights."],
-  ["elevated casual styling with tonal fabric panels and tactile stitching", "Use a deeper shade of the first color on the main garment with a brighter tone of the second as contrast.", "Use darker tones of the second color, with raised details in the first."],
-  ["boutique statement styling with a visibly different silhouette and restrained textured trim", "Color-block the outfit within the two identity colors, with neither lost to neutrals.", "Use both identity colors across whole letters or panels; keep every glyph readable."]
-];
-const BATCH_FACES=["a softly tapered face with gently arched brows","an angular face with fuller straight brows","a rounded face with softly curved brows","a longer face with a defined jawline","a heart-shaped face with a softly defined chin"];
-const BATCH_POSES=["Hands on hips","Look over one shoulder","One knee bent","Walk","Lean on a wall"];
-const BATCH_CLOSE_POSES=["Look over one shoulder","Crossed arms","Adjust a lapel","Wave hello","Hands on hips"];
-const BATCH_SETTINGS=["Luxury hotel","Campus café","University courtyard","Event venue","Clean modern studio","Museum opening"];
-const BATCH_LETTERS=["Clean varsity block","Dimensional bubble","High-contrast editorial serif","Pearl-lined letters","Layered shadow letters"];
-const BATCH_HAIR={
-  woman:["High puff","Sleek low ponytail","Braided bun","Side-swept curls","Knotless braids"],
-  man:["Brush waves","Low fade","Short coils","Cornrows with fade","Taper with sponge curls"],
-  adult:["Natural afro","Short coils","Two-strand twists","Cornrows","Low bun"]
-};
-function batchRotation(first,alternatives,index){
-  const pool=[...new Set([first,...alternatives].filter(Boolean))];
-  return pool[index%pool.length];
-}
-function applyCoordinatedLook(next,base,index){
-  next.batchLookIndex=index;
-  const free=(key)=>!locks[key]&&!base.menuPicks?.[key]&&base[key]!=="Custom";
-  if(canSetBackground(next)&&free("scene")&&!["No background","Solid color"].includes(base.scene))
-    next.scene=batchRotation(base.scene==="Surprise Me"?null:base.scene,BATCH_SETTINGS,index);
-  if(usesType(next)&&free("type"))
-    next.type=batchRotation(base.type==="Surprise Me"?null:base.type,BATCH_LETTERS,index);
-  if(hasCast(next)){
-    if(free("outfit")&&["Holiday wardrobe","Surprise Me"].includes(base.outfit))next.outfit="None";
-    if(usingLetterPose(next)&&free("letterInteraction"))
-      next.letterInteraction=batchRotation(base.letterInteraction,
-        ["Lean against a letter","Stand beside the letters","Sit on a letter","Step through the letters","Hug a letter"],index);
-    else if(!usingLetterPose(next)&&free("pose")){
-      const bank=/face|shoulder|waist/i.test(next.framing)?BATCH_CLOSE_POSES:BATCH_POSES;
-      next.pose=batchRotation(base.pose==="Surprise Me"?null:base.pose,bank,index);
-    }
-    if(free("hair")&&base.hair!=="Bald"){
-      const cast=numberedCharacters(next);
-      for(const c of cast){
-        if(c.profile.hair)continue;
-        const allowed=profileMenuRows(next,c,"hair").map(row=>row.value);
-        const pool=BATCH_HAIR[c.gender].filter(v=>allowed.includes(v));
-        const first=allowed.includes(base.hair)?base.hair:null;
-        const choice=batchRotation(first,pool,index+(first?0:c.i-1));
-        if(choice){
-          if(cast.length===1&&options(FIELDS.hair,next).includes(choice))next.hair=choice;
-          else {
-            if(!next.characterProfiles[c.key])next.characterProfiles[c.key]={};
-            next.characterProfiles[c.key].hair=choice;
-          }
-        }
-      }
-    }
-  }
-}
-function coordinatedVariationPrompt(s){
-  if(s.batchLookIndex===undefined)return "";
-  const i=s.batchLookIndex;
-  const [outfit,wardrobe,letters]=BATCH_RECIPES[i%BATCH_RECIPES.length];
-  const people=numberedCharacters(s);
-  const character=people.length>0;
-  const varied=s.batchCharacterMode==="varied";
-  const role=character?(varied?
-    " The people may look different from the other images. Keep each slot’s assigned organization, member or guest role, and art style.":
-    " Show the same recognizable person in each slot throughout the set: preserve face shape, facial features, skin tone, age, and build. Hair, outfit, pose and expression may change without changing identity. If a first-image reference is supplied, match that person, not their pose or clothes."):"";
-  const look="\n\nCOORDINATED VARIATION "+(i+1)+" — One standalone image. Keep the same occasion, theme, organization and selected art style. Do not introduce another rendering style or time period."+role;
-  if(!character)return look+(!isOrnament(s)&&usesType(s)&&!locks.type&&!locks.finish?" Letter color placement: "+letters:"");
-  const wardrobeChosen=hasWardrobeParts(s)||!["None","Holiday wardrobe","Surprise Me"].includes(s.outfit)||
-    people.some(c=>["clothes","tops","bottoms","dresses","suits","greekWear","outer"].some(k=>c.profile[k]));
-  const wardrobeShift=locks.outfit?"":" Wardrobe color placement: "+wardrobe+
-    (wardrobeChosen?" Keep selected garment types and colors explicitly requested; apply this direction to remaining choices.":" For unselected wardrobe, use "+outfit+".");
-  const faces=people.map(c=>{
-    const b=c.profile.brows||on(s.brows),f=c.profile.face||on(s.face);
-    if(b&&f)return "";
-    const template=BATCH_FACES[((varied?i:0)+c.i-1)%BATCH_FACES.length].split(" with ");
-    return " For Character "+c.i+", suggest "+(f?template[1]:b?template[0]:template.join(" with "))+" only where not specified.";
-  }).join("");
-  const text=(!isOrnament(s)&&usesType(s)&&!locks.type&&!locks.finish)?" Letter color placement: "+letters:"";
-  return look+wardrobeShift+text+faces;
-}
-const COHESIVE_DETAILS=[
-  "Keep the design as specified, with a clean, uniform finish and no extra ornamentation.",
-  "Add only subtle tactile grain to already selected materials. Do not replace those materials.",
-  "Emphasize existing seams and edge finishing without changing any silhouettes.",
-  "Refine highlights on the existing materials for soft sheen without changing the lighting, palette or finish family.",
-  "Add understated layering to the existing textures without adding objects or changing the scene or style.",
-  "Give the existing trim a crisp finish without changing garments, shapes or colors."
-];
+const VARY = ["direction","outfit","expression","pose","type",
+  "layout","finish","scene","density","render","ornamentStyle","ornamentFinish"];
 function relevant(s,k) {
   if(!FIELDS[k].rule(s))return false;
   if(isOrnament(s))return ornamentFaceDesign(s)&&isVariantMenu(FIELDS[k],s);
   if(k==="outfit"&&!fashion(s))return false;
   if(k==="density"&&(!hasDecor(s)||!(s.decor.length||s.extras.length||s.motifs.length||s.decorOther.trim())))
     return false;
-  if(k==="render"&&hasCast(s)&&numberedCharacters(s).every(c=>
-    c.profile.artStyle?c.profile.artStyle==="3D Coloring Page":s.style.length===1&&s.style[0]==="3D Coloring Page"))return false;
+  if(k==="render"&&hasCast(s)&&s.style.length===1&&s.style[0]==="3D Coloring Page")return false;
   return true;
 }
 function shuffled(values){
@@ -3508,28 +3027,27 @@ function shuffled(values){
   }
   return result;
 }
-function styleDeck(base,preferred,coordinated){
-  if(!hasCast(base)||numberedCharacters(base).every(c=>c.profile.artStyle))return [""];
-  if(!autoStyle(base.style))return coordinated?[base.style[0]]:base.style;
-  return [preferred&&STYLE_NAMES[preferred]?preferred:pick(Object.keys(STYLE_NAMES))];
+function styleDeck(base){
+  if(!hasCast(base))return [""];
+  if(!autoStyle(base.style))return base.style;
+  const picks=Object.values(STYLE_GROUPS).map(g=>Object.keys(g));
+  const families=shuffled(picks.map(group=>shuffled(group)));
+  const deck=[];
+  while(families.some(g=>g.length))for(const group of families)if(group.length)deck.push(group.shift());
+  return deck;
 }
 function normalizeVariantCard(next,axes,style){
   if(!axes.some(k=>["holiday","product","ornamentSurface","ratio","letterTarget","letterInteraction","mockScene"].includes(k)))return;
   normalize(next);next.styleVariant=style;
 }
 function makeCards(base,r={},n=5,prior=[],preferStyle){
-  const coordinated=(n>1||prior.some(c=>c.s.batchLookIndex!==undefined))&&(hasCast(base)||base.mode==="Typography Only");
-  const samePerson=coordinated&&base.batchCharacterMode!=="varied";
-  const fixedLook=new Set(["direction","render","holiday","occasion","mode","cast","guestLook","role"]);
-  const checkedAxes=Object.keys(base.menuPicks||{}).filter(k=>!BATCH_FIXED_COLOR_FIELDS.has(k)&&relevant(base,k)&&
-    !(coordinated&&fixedLook.has(k))&&!(samePerson&&BATCH_ID_FIELDS.has(k)));
-  const axes=[...new Set([...checkedAxes,...VARY.filter(k=>!(coordinated&&k==="outfit")&&!locks[k]&&relevant(base,k)&&
+  const checkedAxes=Object.keys(base.menuPicks||{}).filter(k=>relevant(base,k));
+  const axes=[...new Set([...checkedAxes,...VARY.filter(k=>!locks[k]&&relevant(base,k)&&
     (base[k]==="Surprise Me"||(base[k]==="Holiday wardrobe"&&!hasWardrobeParts(base))))])];
-  const styles=styleDeck(base,preferStyle,coordinated);
+  const styles=styleDeck(base);
   const values=axes.map(k=>base.menuPicks?.[k]?shuffled(menuPicks(base,k)):candidates(FIELDS[k],base));
   const scenePool=axes.includes("scene")&&!base.menuPicks?.scene?shuffled(MODERN_SETTINGS):[];
   const separates=["tops","bottoms","suits"];
-  if(on(base.outfit,["Holiday wardrobe","Surprise Me"]))separates.push("outfit");
   const splitWardrobe=hasCast(base)&&on(base.dresses)&&separates.some(k=>on(base[k]));
   const outfitDeck=[];
   if(splitWardrobe){
@@ -3541,9 +3059,7 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
       for(const [dress,count] of order)if(i<count)outfitDeck.push(dress);
     }
   }
-  const personalOptions=numberedCharacters(base).flatMap(c=>Object.entries(c.profile).filter(([k,v])=>k!=="accessories"&&Array.isArray(v)).map(([,v])=>v.length));
-  const personalMax=Math.max(1,...personalOptions);
-  const totals=Math.max(coordinated?n:0,values.reduce((a,v)=>a*v.length,styles.length)*personalMax*(splitWardrobe?2:1));
+  const totals=values.reduce((a,v)=>a*v.length,styles.length)*(splitWardrobe?2:1);
   const minTarget=Math.min(3,axes.length+Number(styles.length>1));
   const picked=[];
   const dist=(a,b)=>axes.filter(k=>a[k]!==b[k]).length+
@@ -3562,14 +3078,13 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
           const next=clone(base);
           delete next.menuPicks;
           next.styleVariant=style;
-          next.holdBatchPalette=n>1||prior.some(c=>c.s.holdBatchPalette);
           const lookIndex=picked.length+prior.length;
           const dressVariation=splitWardrobe&&(outfitDeck[lookIndex%outfitDeck.length]!==Boolean(attempt%2));
           const familyIndex=splitWardrobe?[...prior,...picked].filter(c=>
             Boolean(on(c.s.dresses))===dressVariation).length:lookIndex;
           axes.forEach((k,j)=>{
             const pool=values[j];
-            const index=splitWardrobe&&(k==="dresses"||separates.includes(k))?familyIndex:lookIndex;
+            const index=splitWardrobe&&["dresses","tops","bottoms","suits"].includes(k)?familyIndex:lookIndex;
             next[k]=base.menuPicks?.[k]&&attempt===0?pool[index%pool.length]:pick(pool);
           });
           if(splitWardrobe){
@@ -3584,18 +3099,9 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
             normalizeVariantCard(next,checkedAxes,style);
             if(validate(next,r))continue;
           }
-          if(coordinated)applyCoordinatedLook(next,base,lookIndex);
-          for(const person of numberedCharacters(next)){
-            for(const [key,choices] of Object.entries(person.profile)){
-              if(key!=="accessories"&&Array.isArray(choices)&&choices.length){
-                person.profile[key]=choices[BATCH_FIXED_COLOR_FIELDS.has(key)||(samePerson&&BATCH_ID_FIELDS.has(key))?0:(lookIndex+attempt)%choices.length];
-              }
-            }
-          }
-          if(coordinated&&validate(next,r))continue;
           const prompt=compose(next,r);
           if([...prior,...picked].some(c=>c.original===prompt)||
-            (!coordinated&&!((checkedAxes.length||splitWardrobe)&&attempt===0)&&picked.some(c=>dist(c.s,next)<target)))continue;
+            (!((checkedAxes.length||splitWardrobe)&&attempt===0)&&picked.some(c=>dist(c.s,next)<target)))continue;
           picked.push({s:next,r,original:prompt,prompt,base:clone(base)});
           added=true;break;
         }
@@ -3603,34 +3109,18 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
       }
     }
   }
-  if(picked.length<n){
-    const seed=picked[0]||prior.find(c=>c.base&&JSON.stringify(c.base)===JSON.stringify(base));
-    if(seed)for(const detail of COHESIVE_DETAILS){
-      if(picked.length>=n)break;
-      const next=clone(seed.s);
-      next.cohesiveDetail=detail;
-      const prompt=compose(next,r);
-      if(![...prior,...picked].some(c=>c.original===prompt))
-        picked.push({s:next,r,original:prompt,prompt,base:clone(base)});
-    }
-  }
   return {picked,totals};
 }
 function generate(){
-  const reject=message=>{
-    cards=[];
-    renderCards();
-    status(message);
-  };
-  if(starter){reject("Choose an organization, occasion, and design mode first.");return}
+  if(starter){status("Choose an organization, occasion, and design mode first.");return}
   const r=refsFor(state), err=validate(state,r);
-  if(err){reject(err);return}
+  if(err){status(err);return}
   const {picked}=makeCards(state,r,state.variationCount);
-  cards=picked;rememberGenerated(cards);renderCards();
+  cards=picked;renderCards();
   if(!cards.length){status("No usable prompt combinations. Review your checked choices and try again.");return}
   status(cards.length===state.variationCount?cards.length+(cards.length===1?" prompt is ready.":" prompts are ready.") :
     cards.length+" "+(cards.length===1?"prompt is":"prompts are")+
-    " ready. Check more pose, setting, outfit, or finish options for additional variations.");
+    " ready. Check more design choices or pick Surprise Me for more variety.");
   $("resultsHeading").tabIndex=-1;
   $("resultsHeading").focus({preventScroll:true});
   $("results").scrollIntoView({block:"start"});
@@ -3641,7 +3131,7 @@ function orgShuffleHold(s,current){
   if(multiOrg(s))return "Your selected organizations stayed together.";
   if((locks.motifs&&s.motifs.length)||(s.shade&&(locks.shade||locks.shade1||locks.shade2))||locks.letterTarget)
     return "Organization kept to preserve locked details.";
-  if((handSignMode(s)==="Use my reference"&&FIELDS.gesture.rule(s)&&refs[current]?.gesture)||(s.useMark&&FIELDS.useMark.rule(s)))
+  if((handSignMode(s)==="Use my reference"&&FIELDS.gesture.rule(s))||(s.useMark&&FIELDS.useMark.rule(s)))
     return "Organization kept with its reference.";
   const exact=isOrnament(s)?
     (s.ornamentText.startsWith("Personalized")?s.ornamentWords:"")+" "+s.ornamentNames:
@@ -3727,7 +3217,7 @@ function download(name, data, mime){
   const a=node("a",undefined,{href:url,download:name});document.body.append(a);
   a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-async function copyText(value,label,statusId){
+async function copyText(value,label){
   let ok=false;
   try{await navigator.clipboard.writeText(value);ok=true}
   catch{
@@ -3737,63 +3227,8 @@ async function copyText(value,label,statusId){
     try{ok=document.execCommand("copy")}catch{}
     t.remove();old?.focus();
   }
-  const message=ok?label+" copied.":"Clipboard unavailable. Select the text or download the prompt.";
-  if(statusId)$(statusId).textContent=message;else status(message);
+  status(ok?label+" copied.":"Clipboard unavailable. Select the text or export the prompts.");
 }
-function rememberGenerated(newCards){
-  if(!newCards.length)return;
-  const at=Date.now();
-  const entries=newCards.map(c=>{
-    const id=at+"-"+(++promptHistorySerial);
-    return {
-      id,prompt:c.prompt,at,
-      caption:orgMarks(c.s," · ")+" · "+c.s.holiday+" · "+(CHOICE_LABELS[c.s.mode]||c.s.mode)
-    };
-  });
-  // Even when one Generate creates five cards, keep just the last three cards.
-  promptHistory=[...entries.reverse(),...promptHistory].slice(0,3);
-  persist();renderPromptHistory();$("historyStatus").textContent="";
-}
-function renderPromptHistory(){
-  const host=$("promptHistoryList");
-  $("downloadHistory").disabled=!promptHistory.length;
-  $("downloadHistory").textContent=promptHistory.length>0&&promptHistory.length<3?
-    "Download "+promptHistory.length+(promptHistory.length===1?" prompt":" prompts"):"Download last 3 prompts";
-  $("historyHelp").textContent=historySessionOnly?
-    "This browser blocked storage. Download a copy before closing this page.":
-    "Your three most recently generated prompts are kept in this browser when storage is available. Download a text copy to keep them elsewhere.";
-  if(!promptHistory.length){host.replaceChildren(node("p","No saved prompts yet. Generate a prompt to start.",{class:"help"}));return}
-  host.replaceChildren(...promptHistory.map((entry,i)=>{
-    const box=node("details",undefined,{class:"history-entry"});
-    const stamp=new Date(entry.at).toLocaleString();
-    const label=(i+1)+". "+entry.caption;
-    const t=node("textarea",undefined,{"aria-label":"Saved prompt "+(i+1)});
-    t.readOnly=true;t.value=entry.prompt;
-    const controls=node("div",undefined,{class:"history-controls"});
-    const copy=node("button","Copy prompt",{type:"button",class:"action copy"});
-    copy.onclick=()=>copyText(entry.prompt,"Saved prompt","historyStatus");
-    const save=node("button","Download prompt",{type:"button",class:"action pull"});
-    save.onclick=()=>savePromptHistory([entry]);
-    controls.append(copy,save);
-    box.append(node("summary",label),node("p",stamp,{class:"meta"}),t,controls);
-    return box;
-  }));
-}
-function savePromptHistory(entries){
-  if(!entries.length)return;
-  const bundle=entries.length>1;
-  const content=bundle?entries.map((entry,i)=>"PROMPT "+(i+1)+" — "+entry.caption+"\n\n"+entry.prompt)
-    .join("\n\n──────────\n\n"):entries[0].prompt;
-  download(bundle?"STG_D9_Recent_Prompts.txt":"STG_D9_Saved_Prompt.txt",content,"text/plain;charset=utf-8");
-  $("historyStatus").textContent="Download started. Look in your browser’s Downloads.";
-}
-$("downloadHistory").onclick=()=>savePromptHistory(promptHistory);
-function applyUiTheme(mode){
-  uiTheme=DISPLAY_MODES.has(mode)?mode:"regular";
-  document.documentElement.setAttribute("data-ui-theme",uiTheme);
-  $("uiTheme").value=uiTheme;
-}
-$("uiTheme").onchange=e=>{applyUiTheme(e.currentTarget.value);persist()};
 function renderCards(){
   for(const id of ["copyAll","exportTxt","copyAtResults","downloadAtResults"])
     $(id).disabled=!cards.length;
@@ -3804,8 +3239,7 @@ function renderCards(){
     const title="Prompt "+(i+1);
     const t=node("textarea",undefined,{"aria-label":title,spellcheck:"false"});
     t.value=c.prompt;t.oninput=()=>{c.prompt=t.value};
-    const art=numberedCharacters(c.s).some(person=>person.profile.artStyle)?"Individual art styles":
-      c.s.styleVariant==="Custom"?"Custom style":c.s.styleVariant;
+    const art=c.s.styleVariant==="Custom"?"Custom style":c.s.styleVariant;
     const artLabel=art&&art!=="None"?" · "+art:"";
     article.append(node("h3",title),node("p",orgMarks(c.s," + ")+" · "+c.s.holiday+" · "+(CHOICE_LABELS[c.s.mode]||c.s.mode)+artLabel,
       {class:"meta"}),t);
@@ -3819,7 +3253,7 @@ function renderCards(){
         status("No new variation available for this card. Set more fields to Surprise Me.");
         return;
       }
-      cards[i]=next;rememberGenerated([next]);renderCards();$("cards").children[i].querySelector("textarea").focus();
+      cards[i]=next;renderCards();$("cards").children[i].querySelector("textarea").focus();
       status(title+" regenerated.");
     };
     const fav=node("button","Favorite",{ "aria-pressed":String(favorites.some(x=>x.prompt===c.prompt)) });
@@ -3846,8 +3280,7 @@ function singleChoiceMenu(id,label,choices,selected,onPick){
   details.append(summary,node("p","Choose one.",{class:"menu-note"}));
   const row=node("div",undefined,{class:"chips",role:"group","aria-label":label});
   if(!choices.length)row.append(node("span","No saved looks yet.",{class:"help"}));
-  for(const [i,[value,caption,heading]] of choices.entries()){
-    if(heading)row.append(node("span",heading,{class:"checkbox-category"}));
+  for(const [i,[value,caption]] of choices.entries()){
     const key=id+"-"+i;
     const wrap=node("label",undefined,{for:key,class:"chip"});
     const check=node("input",undefined,{id:key,type:"checkbox",value});
@@ -3914,17 +3347,11 @@ function syncVariationCount(){
     host.dataset.value=value;
     singleChoiceMenu("variations","How many variations?",[1,2,3,4,5].map(n=>
       [String(n),n+(n===1?" variation":" variations")]),value,v=>{
-        state.variationCount=Number(v);persist();syncVariationCount();renderChoiceReview();
+        state.variationCount=Number(v);persist();syncVariationCount();
       });
   }
   $("generate").textContent="Generate "+value;
-  $("batchCharacterMode").value=state.batchCharacterMode;
-  $("batchCharacterControl").hidden=Boolean(starter)||Number(value)<2||!hasCast(state);
 }
-$("batchCharacterMode").onchange=e=>{
-  state.batchCharacterMode=e.currentTarget.value==="varied"?"varied":"consistent";
-  persist();renderChoiceReview();
-};
 function action(id,fn){
   const button=$(id);
   button.onclick=()=>{
@@ -3951,7 +3378,7 @@ action("downloadAtResults",downloadPrompts);
 action("exportJson",()=>{
   if(starter)return;
   download("STG_Divine_Nine_Settings.json",
-    JSON.stringify({schemaVersion:20,settings:state,locks,referenceNames:refsFor(state),
+    JSON.stringify({schemaVersion:19,settings:state,locks,referenceNames:refsFor(state),
       cards:cards.map(({s,prompt,r})=>({settings:s,prompt,referenceNames:r}))},null,2),
     "application/json");
   status("Download started. Look in your browser’s Downloads.");
@@ -3973,9 +3400,9 @@ action("reset",()=>{
   starter=EMPTY_START();
   organizationShuffleHistory=[];
   apply(blankProjectSettings(),{},true,true);
-  $("backgroundPanel").open=true;$("wardrobePanel").open=false;
+  $("backgroundPanel").open=true;$("wardrobePanel").open=true;
   $("reset").removeAttribute("data-active");
-  status("Active choices cleared. Your last three saved prompts are still in History.");
+  status("All active choices and prompts cleared. Pick an organization, occasion, and design mode, or start with Randomize or Surprise Me.");
   window.scrollTo(0,0);
 });
 $("loadPreset").onclick=()=>{
@@ -4211,7 +3638,6 @@ $("ornamentDownload").onclick=async ()=>{
 };
 
 window.STG={selfTest};
-applyUiTheme(uiTheme);renderPromptHistory();
 renderReadyLooks();renderForm();renderSaved();renderCards();
 </script>
 <div id="stgPageScroll" role="scrollbar" tabindex="0" aria-label="Page scroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="stgPageThumb"></div></div>
