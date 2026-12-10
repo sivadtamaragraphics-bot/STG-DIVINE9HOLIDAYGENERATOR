@@ -3495,6 +3495,8 @@ function compose(s,r={}){
       "Keep a clear main subject and give fabrics, metal and other surfaces visibly different textures.")
   ];
   if(isHandSculpture(s)){
+    const scenePlan=sculptureVariationPlan(s);
+    if(scenePlan)blocks.push(scenePlan);
     blocks.push("SCULPTURE FINISH — Premium dimensional product art with tactile surfaces, sculpted depth, fine stitching or smooth enamel as appropriate, and crisp polished-metal accents. "+
       (text&&["","Surprise Me","Designer choice"].includes(s.finish)?
         "Give the lettering quilted leather faces, precision stitching and polished edging in the chosen colors. ":"")+
@@ -3768,6 +3770,22 @@ const BATCH_RECIPES=[
   ["elevated casual styling with tonal fabric panels and tactile stitching", "Use a deeper shade of the first color on the main garment with a brighter tone of the second as contrast.", "Use darker tones of the second color, with raised details in the first."],
   ["boutique statement styling with a visibly different silhouette and restrained textured trim", "Color-block the outfit within the two identity colors, with neither lost to neutrals.", "Use both identity colors across whole letters or panels; keep every glyph readable."]
 ];
+const SCULPTURE_VARIATIONS=[
+  {title:"Gallery pedestal",material:"Art glass",camera:"Use a wide, straight-on architectural view in the selected aspect ratio.",base:"Make one broad, low circular exhibition plinth the main base, with sculptures standing beside the headline when lettering is requested. Keep substantial open space around the centerpiece.",light:"Use a broad soft daylight key from the upper left.",decor:"Group selected decorations low and off to one side, leaving the base visible."},
+  {title:"Stepped window display",material:"Organization-colored lacquer",camera:"Frame from a slightly low viewpoint; do not use an overhead view.",base:"Create a stepped boutique display with three staggered risers. Display the sculptures on the highest step above the lettering, if any. Avoid the centered round-gallery-pedestal composition.",light:"Give it a warm display-window edge light with clear shadows.",decor:"Group selected decorations along the lower risers."},
+  {title:"Suspended display",material:"Acrylic",camera:"Use a level, straight-on medium frame with generous negative space.",base:"Show the sculptures suspended from unobtrusive museum-display fittings in the upper half of the frame. Leave clear air beneath them; set the headline below if requested. Do not add a pedestal beneath the sculptures.",light:"Use cool diffused backlighting with a discreet front fill.",decor:"Keep selected decorations at the outer edges and away from the fingers."},
+  {title:"Sculptor's workbench",material:"Ceramic",camera:"Use a slightly elevated product-photography viewpoint while keeping each hand sign readable at its prescribed angle.",base:"Set each sculpture on a long, rectangular presentation tray across the front of the selected setting. If lettering is requested, offset the sculpture to the side of the readable headline and keep both on the tray. No stacked risers.",light:"Use lateral light with visible shadows across the tray.",decor:"Use selected decorations as small clusters along the back edge."},
+  {title:"Spotlit display alcove",material:"Polished metal",camera:"Use a tighter symmetrical composition, with all fingertips and every requested glyph fully in frame.",base:"Build a recessed display alcove outlined by a dimensional arch. Center the sculptures within the alcove, above the headline if requested. Do not use a round plinth, stepped risers or hanging fittings.",light:"Use a focused overhead spotlight and deep, clean side shadows.",decor:"Keep selected decorations low at the corners of the alcove."}
+];
+function sculptureVariationPlan(s){
+  if(!isHandSculpture(s)||s.batchLookIndex===undefined)return "";
+  const v=SCULPTURE_VARIATIONS[s.batchLookIndex%SCULPTURE_VARIATIONS.length];
+  const cutout=s.scene==="No background";
+  const stage=cutout?"For the transparent cutout, isolate the sculpture and any requested lettering. Omit room or environmental architecture; if a support is needed, keep only a compact support attached to the subject.":v.base;
+  return "DISTINCT SCULPTURE COMPOSITION "+(s.batchLookIndex+1)+" — "+v.title+". "+v.camera+" "+stage+" "+v.light+
+    (cutout?" No loose decor or background effects.":" "+v.decor)+
+    " This is a new standalone composition, not a recolor or a copy of another image. Keep the same art style, era, organization, exact wording if requested, and organization color family. Change the display and view, never the prescribed direction of the hand, fingers or thumb; if the camera instruction would obscure the sign or text, keep the sign angle and lettering face-on.";
+}
 const BATCH_FACES=["a softly tapered face with gently arched brows","an angular face with fuller straight brows","a rounded face with softly curved brows","a longer face with a defined jawline","a heart-shaped face with a softly defined chin"];
 const BATCH_POSES=["Hands on hips","Look over one shoulder","One knee bent","Walk","Lean on a wall"];
 const BATCH_CLOSE_POSES=["Look over one shoulder","Crossed arms","Adjust a lapel","Wave hello","Hands on hips"];
@@ -3787,6 +3805,13 @@ function applyCoordinatedLook(next,base,index){
   const free=(key)=>!locks[key]&&!base.menuPicks?.[key]&&base[key]!=="Custom";
   if(canSetBackground(next)&&free("scene")&&!["No background","Solid color"].includes(base.scene))
     next.scene=batchRotation(base.scene==="Surprise Me"?null:base.scene,BATCH_SETTINGS,index);
+  if(isHandSculpture(next)){
+    const recipe=SCULPTURE_VARIATIONS[index%SCULPTURE_VARIATIONS.length];
+    for(const org of selectedOrgs(next)){
+      if(sculptureMaterial(base,org).name!=="Artist choice")continue;
+      (next.sculptureMaterials??={})[org]={name:recipe.material,custom:""};
+    }
+  }
   if(usesType(next)&&free("type"))
     next.type=batchRotation(base.type==="Surprise Me"?null:base.type,BATCH_LETTERS,index);
   if(hasCast(next)){
@@ -3964,7 +3989,7 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
       }
     }
   }
-  if(picked.length<n){
+  if(picked.length<n&&!(coordinated&&isHandSculpture(base))){
     const seed=picked[0]||prior.find(c=>c.base&&JSON.stringify(c.base)===JSON.stringify(base));
     if(seed)for(const detail of COHESIVE_DETAILS){
       if(picked.length>=n)break;
