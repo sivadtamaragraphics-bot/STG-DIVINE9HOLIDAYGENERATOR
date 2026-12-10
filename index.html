@@ -378,6 +378,8 @@ main{max-width:1040px;padding:1.1rem clamp(.75rem,3vw,2rem) 2.5rem}
 <input id="orgSearch" type="search" placeholder="Name or Greek letters">
 <div class="grid" id="quick"></div>
 <button type="button" class="ornament-start" id="openOrnaments">Open Ornament Studio</button>
+<div><button type="button" class="ornament-start" id="openHandSculpture" aria-pressed="false">Greek Hand Sculpture</button></div>
+<div id="handSculptureMaterials" hidden></div>
 <div id="handPhoto" class="grid ref-preview"></div>
 <div id="identity" class="identity" aria-live="polite"></div>
 </section>
@@ -627,7 +629,7 @@ const GESTURES = {
 };
 // A joint design defaults to every selected hand sign. An explicit Off setting stays off.
 function handSignMode(s){
-  return multiOrg(s)&&!s.gestureExplicit&&(!s.gesture||s.gesture==="Off")?"Built in":(s.gesture||"Off");
+  return (multiOrg(s)||isHandSculpture(s))&&!s.gestureExplicit&&(!s.gesture||s.gesture==="Off")?"Built in":(s.gesture||"Off");
 }
 function effectiveCast(s){
   if(!hasCast(s)||!multiOrg(s)||handSignMode(s)==="Off"||s.role==="Guest only")return s.cast;
@@ -937,10 +939,68 @@ const LETTER_POSES = {
 };
 const MODES = [
   "Typography Only","Character + Letters","Character Portrait","Character Group",
-  "Paraphernalia & Product Art","Product Mockup","Décor & Cutouts","Seamless Patterns","Ornament Studio"
+  "Paraphernalia & Product Art","Product Mockup","Décor & Cutouts","Seamless Patterns","Ornament Studio","Greek Hand Sculpture"
 ];
 const ORNAMENT_MODE="Ornament Studio";
 const isOrnament=s=>s.mode===ORNAMENT_MODE;
+const HAND_SCULPTURE_MODE="Greek Hand Sculpture";
+const isHandSculpture=s=>s.mode===HAND_SCULPTURE_MODE;
+const SCULPTURE_MATERIALS={
+  "Artist choice":"",
+  "Acrylic":"Use polished translucent acrylic, with clear optical edges and a sculpted, softly tinted interior. No visible skin.",
+  "Art glass":"Use thick translucent art glass with believable refraction, colored depth and polished highlights. No visible skin.",
+  "Ceramic":"Use sculpted ceramic with smooth fired glaze, defined finger contours and subtle reflected highlights. No visible skin.",
+  "Glossy leather gloves":"Use close-fitting glossy leather gloves with fine stitched seams and tailored cuffs. Cover palms, fingertips and nails completely; no visible skin.",
+  "Organization-colored lacquer":"Use a smooth hand-shaped sculpture, coated in saturated high-gloss lacquer. No visible skin, no gloves.",
+  "Polished metal":"Use a hand-shaped metal casting, with crisp specular reflections and the palette in metallic finishes or enamel inlays. No visible skin.",
+  "Realistic hands":"Sculpt natural-looking bare hands with realistic skin texture, natural skin tones and no gloves. Apply organization colors to the cuffs, base or styling, not the skin.",
+  "Satin-finish resin":"Use solid colored cast resin, velvety satin highlights and smooth, well-defined contours. No visible skin.",
+  "Custom":""
+};
+function sculptureMaterial(s,org){
+  return s.sculptureMaterials?.[org]||{name:"Artist choice",custom:""};
+}
+function sculptureFinish(s,org){
+  const m=sculptureMaterial(s,org);
+  if(m.name==="Artist choice")return "";
+  const art=m.name==="Custom"?"Use this hand material: "+m.custom+".":SCULPTURE_MATERIALS[m.name];
+  return " Hand Material: "+m.name+". "+art+
+    (m.name==="Realistic hands"?"":" Use this organization's palette ("+ORG[org][3]+"; "+orgColors(s,org).join(", ")+") unless Custom specifies otherwise.")+
+    " Apply this finish only to this organization's sculpture. The hand-sign reference controls the pose, not the material. Keep the finger and thumb placement unchanged.";
+}
+function renderSculptureMaterials(){
+  const host=$("handSculptureMaterials");
+  host.hidden=!isHandSculpture(starter||state);
+  host.replaceChildren();
+  if(host.hidden)return;
+  const orgs=selectedOrgs(starter||state);
+  if(!orgs.length){
+    host.append(node("p","Choose an organization to see its Hand Material options.",{class:"help"}));return;
+  }
+  host.append(node("p","Hand Material · Pick a finish for each organization. It changes the look, not the hand sign.",{class:"help"}));
+  const grid=node("div",undefined,{class:"grid"});
+  host.append(grid);
+  orgs.forEach(org=>{
+    const id="sculpture-material-"+Object.keys(ORG).indexOf(org);
+    grid.append(node("div",undefined,{id,class:"field"}));
+    const row=$(id), m=sculptureMaterial(state,org);
+    singleChoiceMenu(id,"Hand Material · "+org,Object.keys(SCULPTURE_MATERIALS).map(x=>[x,x]),m.name,value=>{
+      (state.sculptureMaterials??={})[org]={name:value,custom:m.custom};
+      persist();renderSculptureMaterials();renderChoiceReview();
+      if(value==="Custom")$(id+"-custom")?.focus({preventScroll:true});
+      else $(id)?.querySelector("summary")?.focus({preventScroll:true});
+    });
+    if(m.name==="Custom"){
+      const key=id+"-custom", input=node("input",undefined,{id:key,type:"text",maxlength:"160",placeholder:"e.g. frosted pink glass"});
+      input.value=m.custom;
+      input.oninput=()=>{
+        (state.sculptureMaterials??={})[org]={name:"Custom",custom:input.value.trim().slice(0,160)};
+        persist();renderChoiceReview();
+      };
+      row.append(node("label","Describe the material for "+org,{for:key}),input);
+    }
+  });
+}
 const ORNAMENT_STYLES={
   "Jeweled Bow & Pearl Medallion":"a pearl-enamel round medallion with a statement pavé bow, faceted lettering, narrow metallic edging and restrained starburst details",
   "Personalized Ribbon Disc":"a flat round keepsake with a clean colored rim, a coordinated satin bow, a centered name and a tidy seasonal border",
@@ -1585,7 +1645,7 @@ group("Quick",[
   ["framing","Camera framing",()=>Object.keys(FRAME_RULES),"Automatic framing","select",hasCast],
   ["ratio","Format","1:1|4:5|9:16|4:3|3:2|16:9|US Letter|Custom|Auto",undefined,"select",s=>!isOrnament(s)],
   ["cast","Characters","None|Single|Duet|Line-up|Group",undefined,"select",s=>!isOrnament(s)],
-  ["gesture","Hand signs",s=>["Off","Built in","Use my reference"],"Off","select",s=>hasCast(s)||multiOrg(s)||lineupEditable(s)]
+  ["gesture","Hand signs",s=>["Off","Built in","Use my reference"],"Off","select",s=>hasCast(s)||multiOrg(s)||lineupEditable(s)||isHandSculpture(s)]
 ]);
 group("Ornament design",[
   ["ornamentOutput","What do you need?",()=>Object.values(ORNAMENT_OUTPUTS),ORNAMENT_OUTPUTS.mock,"select",isOrnament],
@@ -2178,6 +2238,11 @@ function normalize(s) {
   if (!Object.hasOwn(ORG,s.org)) s.org=DEFAULTS.org;
   s.extraOrg=selectedOrgs(s).slice(1);
   if (!MODES.includes(s.mode)) s.mode=DEFAULTS.mode;
+  if(s.sculptureMaterials){
+    s.sculptureMaterials=Object.fromEntries(Object.entries(s.sculptureMaterials).filter(([org,m])=>
+      Object.hasOwn(ORG,org)&&m&&Object.hasOwn(SCULPTURE_MATERIALS,m.name)).map(([org,m])=>
+      [org,{name:m.name,custom:typeof m.custom==="string"?m.custom.trim().slice(0,160):""}]));
+  }
   if (!HOL[s.holiday]||(s.holiday===NO_ORNAMENT_HOLIDAY&&!isOrnament(s))) s.holiday=DEFAULTS.holiday;
   if(s.bg==="Transparent alpha")s.scene="No background";
   if(s.bg==="Solid color")s.scene="Solid color";
@@ -2994,6 +3059,7 @@ function chooseStart(key,value){
 }
 function renderForm() {
   const waiting=Boolean(starter);
+  $("openHandSculpture").setAttribute("aria-pressed",String(isHandSculpture(starter||state)));
   $("identity").hidden=waiting&&!starter.org;
   for(const id of ["designSection","outputArea"])$(id).hidden=false;
   $("designSetupHint").hidden=!waiting;
@@ -3007,6 +3073,7 @@ function renderForm() {
   const framing=waiting?GROUPS.Quick.filter(k=>!["org","holiday","mode"].includes(k)&&(k!=="gesture"||starter.org)&&fieldVisible(state,k,"Quick")):[];
   $("draftFraming").hidden=!framing.length;
   $("draftFramingControls").replaceChildren(...framing.map(buildField));
+  renderSculptureMaterials();
   $("handPhoto").replaceChildren();
   if((!waiting||starter.org)&&FIELDS.gesture.rule(state)&&handSignMode(state)==="Use my reference"){
     $("handPhoto").append(node("p","No upload needed. The generator uses the built-in hand sign unless you add a photo here.",{class:"help"}));
@@ -3190,6 +3257,10 @@ function renderChoiceReview(){
   else if(!isOrnament(state)&&usesType(state)&&state.textMode==="Custom exact")
     first.push(["Exact wording","",false]);
   const groups=[panel("At a glance",first)];
+  if(isHandSculpture(state))groups.push(panel("Hand Material",selectedOrgs(state).map(org=>{
+    const m=sculptureMaterial(state,org);
+    return [org,m.name==="Custom"?(m.custom||"Custom (describe material)"):m.name];
+  })));
   const shown=new Set(["org","holiday","mode"]);
   const nice={Quick:"Framing and characters",Wardrobe:"Default wardrobe",Elements:"Holiday elements"};
   for(const [name,fields] of Object.entries(GROUPS)){
@@ -3244,6 +3315,11 @@ function validateGreekSelection(s,text){
 }
 function validate(s,r={}){
   if(isOrnament(s))return validateOrnament(s,r);
+  if(isHandSculpture(s)&&handSignMode(s)==="Off")return "For Greek Hand Sculpture, choose Built in or Use my reference under Hand signs.";
+  if(isHandSculpture(s)){
+    const missing=selectedOrgs(s).find(org=>{const m=sculptureMaterial(s,org);return m.name==="Custom"&&!m.custom;});
+    if(missing)return "Describe the custom Hand Material for "+missing+".";
+  }
   const t=typeText(s);
   if(s.textMode==="Custom exact"&&!s.exact.trim())return "Enter the exact wording or select No text.";
   if(s.textMode==="Wardrobe Greek only"&&!wearsGreek(s))
@@ -3303,7 +3379,15 @@ function compose(s,r={}){
   const o=ORG[s.org], text=typeText(s), character=hasCast(s);
   const gesture=handSignMode(s);
   const castSize=effectiveCast(s);
-  const signs=jointHandSigns(s,r,character&&s.role!=="Guest only");
+  const signs=isHandSculpture(s)&&gesture!=="Off"?
+    "HAND SCULPTURES — Make each chosen sign an original finished 3D sculptural object, one distinct sign per selected organization, never a person. Use the matching organization's own dominant colors for the display and keep hands and fingertips visible. "+(text?"Place each sculpture above or beside its exact Greek letters without covering them. ":"The hand sculptures are the standalone focal point; do not add lettering. ")+"Never merge signs, assign them to another group, guess a substitute, or add an unrelated hand pose.\n"+
+    selectedOrgs(s).map(org=>{
+      const omega=org==="ΩΨΦ"&&!(gesture==="Use my reference"&&handReference(s,r,org));
+      return "- "+org+" · "+(omega?
+        "Omega sculptural pose: two visibly bent forearms rise separately, elbows low and wide, palms turned outward to opposite sides and seen at a narrow side angle. Keep the fingers raised close together and both thumbs visible. Keep a clear gap between the hands; no head or torso.":
+        handSignDirection(s,r,org))+sculptureFinish(s,org);
+    }).join("\n"):
+    jointHandSigns(s,r,character&&s.role!=="Guest only");
   const style=s.styleVariant || s.style[0];
   const lineup=character?numberedCharacters(s):[];
   const hasIndividualStyles=lineup.some(c=>Boolean(c.profile.artStyle));
@@ -3348,6 +3432,7 @@ function compose(s,r={}){
       (s.accents.trim()?"Additional accents: "+s.accents.trim()+". ":"")+
       (HOLIDAY_DIRECTION[s.holiday]||""),
     "DESIGN MODE — "+s.mode+". "+({
+      [HAND_SCULPTURE_MODE]:"Make the 3D hand sculptures the main attraction. No full characters or torsos.",
       "Typography Only":signs?"Make the lettering the hero and use the requested standalone hand-sign illustrations as secondary accents; no full people.":
         "Make the lettering the sole hero; no people.",
       "Character + Letters":character?(text?"Give the figure and readable typography clear space.":
@@ -3376,6 +3461,13 @@ function compose(s,r={}){
     +(coloring?"":" Use styled contrast, dimensional shadows and selective highlights. "+
       "Keep a clear main subject and give fabrics, metal and other surfaces visibly different textures.")
   ];
+  if(isHandSculpture(s)){
+    blocks.push("SCULPTURE FINISH — Premium dimensional product art with tactile surfaces, sculpted depth, fine stitching or smooth enamel as appropriate, and crisp polished-metal accents. "+
+      (text&&["","Surprise Me","Designer choice"].includes(s.finish)?
+        "Give the lettering quilted leather faces, precision stitching and polished edging in the chosen colors. ":"")+
+      (s.scene==="Modern city street"?"Use blue-hour city lighting, warm occasion-appropriate lights and subtle pavement reflections. ":"")+
+      "Use the selected background and any specified letter finish. Frame the sculptures with occasion-appropriate details and keep the 3D forms, hands and any lettering clear.");
+  }
   if(character){
     if(hasIndividualStyles)blocks.push("INDIVIDUAL ART STYLES — Follow each numbered character’s art style independently. Keep different styles visibly distinct in one cohesive scene. Shared art styling never overrides an individual character’s art style.");
     const styleHeading=hasIndividualStyles?"SHARED STYLE FOR CHARACTERS WITHOUT AN INDIVIDUAL CHOICE — ":"CHARACTER ART STYLE — ";
@@ -3753,7 +3845,7 @@ function normalizeVariantCard(next,axes,style){
   normalize(next);next.styleVariant=style;
 }
 function makeCards(base,r={},n=5,prior=[],preferStyle){
-  const coordinated=(n>1||prior.some(c=>c.s.batchLookIndex!==undefined))&&(hasCast(base)||base.mode==="Typography Only");
+  const coordinated=(n>1||prior.some(c=>c.s.batchLookIndex!==undefined))&&(hasCast(base)||base.mode==="Typography Only"||isHandSculpture(base));
   const samePerson=coordinated&&base.batchCharacterMode!=="varied";
   const fixedLook=new Set(["direction","render","holiday","occasion","mode","cast","guestLook","role"]);
   const checkedAxes=Object.keys(base.menuPicks||{}).filter(k=>!BATCH_FIXED_COLOR_FIELDS.has(k)&&relevant(base,k)&&
@@ -3803,6 +3895,7 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
           const familyIndex=splitWardrobe?[...prior,...picked].filter(c=>
             Boolean(on(c.s.dresses))===dressVariation).length:lookIndex;
           axes.forEach((k,j)=>{
+            if(k==="finish"&&isHandSculpture(next)&&!base.menuPicks?.finish)return;
             const pool=values[j];
             const index=splitWardrobe&&(k==="dresses"||separates.includes(k))?familyIndex:lookIndex;
             next[k]=base.menuPicks?.[k]&&attempt===0?pool[index%pool.length]:pick(pool);
@@ -4249,6 +4342,12 @@ $("deleteSaved").onclick=()=>{
 $("showLocks").addEventListener("change",()=>{
   document.body.setAttribute("data-show-locks",$("showLocks").checked?"yes":"no");
 });
+$("openHandSculpture").onclick=()=>{
+  if(starter)chooseStart("mode",HAND_SCULPTURE_MODE);
+  else {change("mode",HAND_SCULPTURE_MODE);renderForm();}
+  if(starter)status("Greek Hand Sculpture selected. Choose your organization and occasion to get started.");
+  else status("Greek Hand Sculpture selected. Choose Greek lettering or No text under Words to include.");
+};
 $("openOrnaments").onclick=()=>{
   if(starter){
     chooseStart("mode",ORNAMENT_MODE);
