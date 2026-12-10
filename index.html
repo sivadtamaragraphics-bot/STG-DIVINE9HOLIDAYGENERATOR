@@ -342,6 +342,13 @@ main{max-width:1040px;padding:1.1rem clamp(.75rem,3vw,2rem) 2.5rem}
 .workbench .main-step :is(.chip,.help,.style-note){font-size:.79rem}
 #choiceReview #fullChoiceReview>summary{color:var(--section-title);font-size:.91rem;font-weight:600}
 #choiceReview .choice-row,#choiceReview .choice-pill{font-size:.77rem}
+/* Greek alphabet controls only: keep backgrounds colored in every button state. */
+:is(#openGreekAlphabet,#greekAlphabetPicker button){background:#146047;color:#fff;border-color:#146047}
+:is(#openGreekAlphabet,#greekAlphabetPicker button):not(:disabled):is(:hover,:focus,:focus-visible,:active,[aria-expanded="true"]){background:#0d4936;color:#fff;border-color:#0d4936}
+:is(#openGreekAlphabet,#greekAlphabetPicker button):disabled{background:#e6f0e9;color:#214c3a;border-color:#7a9c86;opacity:1}
+#greekAlphabetSelect,#greekAlphabetSelect option{background-color:#e6f0e9;color:#214c3a}
+#greekAlphabetSelect:is(:hover,:focus,:active){background-color:#d8ebdd;color:#214c3a;border-color:#146047}
+
 </style>
 </head>
 <body>
@@ -378,7 +385,21 @@ main{max-width:1040px;padding:1.1rem clamp(.75rem,3vw,2rem) 2.5rem}
 <input id="orgSearch" type="search" placeholder="Name or Greek letters">
 <div class="grid" id="quick"></div>
 <button type="button" class="ornament-start" id="openOrnaments">Open Ornament Studio</button>
-<div><button type="button" class="ornament-start" id="openHandSculpture" aria-pressed="false">Greek Hand Sculpture</button></div>
+<div><button type="button" class="ornament-start" id="openHandSculpture" aria-pressed="false">Greek Hand Sculpture</button> <button type="button" class="ornament-start" id="openGreekAlphabet" aria-expanded="false" aria-controls="greekAlphabetPicker">Greek Alphabet</button></div>
+<div id="greekAlphabetPicker" hidden>
+<p class="help">Choose a letter and click Add letter. In Typography Only, the letters you build here become the headline. You can also copy them to use elsewhere.</p>
+<div class="grid">
+<div class="field"><label for="greekAlphabetSelect">Greek letter</label>
+<select id="greekAlphabetSelect"><option value="">Choose a letter</option><option value="Α">Alpha (Α)</option><option value="Β">Beta (Β)</option><option value="Γ">Gamma (Γ)</option><option value="Δ">Delta (Δ)</option><option value="Ε">Epsilon (Ε)</option><option value="Ζ">Zeta (Ζ)</option><option value="Η">Eta (Η)</option><option value="Θ">Theta (Θ)</option><option value="Ι">Iota (Ι)</option><option value="Κ">Kappa (Κ)</option><option value="Λ">Lambda (Λ)</option><option value="Μ">Mu (Μ)</option><option value="Ν">Nu (Ν)</option><option value="Ξ">Xi (Ξ)</option><option value="Ο">Omicron (Ο)</option><option value="Π">Pi (Π)</option><option value="Ρ">Rho (Ρ)</option><option value="Σ">Sigma (Σ)</option><option value="Τ">Tau (Τ)</option><option value="Υ">Upsilon (Υ)</option><option value="Φ">Phi (Φ)</option><option value="Χ">Chi (Χ)</option><option value="Ψ">Psi (Ψ)</option><option value="Ω">Omega (Ω)</option></select>
+<button type="button" class="action" id="greekAlphabetAdd" disabled>Add letter</button></div>
+<div class="field"><label for="greekAlphabetText">Your Greek letters and optional year</label>
+<input type="text" id="greekAlphabetText" maxlength="60" autocomplete="off" placeholder="e.g., ΔΣΘ ΔΠ 2026">
+<div class="toolbar"><button type="button" class="action" id="greekAlphabetUse">Use as headline</button>
+<button type="button" class="action" id="greekAlphabetCopy">Copy letters</button>
+<button type="button" class="action" id="greekAlphabetClear">Clear letters</button></div></div>
+</div>
+<p class="help" id="greekAlphabetStatus" role="status"></p>
+</div>
 <div id="handSculptureMaterials" hidden></div>
 <div id="handPhoto" class="grid ref-preview"></div>
 <div id="identity" class="identity" aria-live="polite"></div>
@@ -3299,7 +3320,17 @@ function refsFor(s) {
   return names;
 }
 const lookalike={Α:"A",Β:"B",Ζ:"Z",Ι:"I",Κ:"K",Ο:"O",Ρ:"P",Τ:"T",Χ:"X"};
+function validAlphabetDraft(text){
+  const parts=text.trim().split(/[\s·]+/u).filter(Boolean);
+  return parts.some(part=>/^[Α-Ωα-ω]+$/u.test(part))&&
+    parts.every(part=>/^(?:[Α-Ωα-ω]+|\d{4})$/u.test(part))&&
+    parts.filter(part=>/^\d{4}$/u.test(part)).length<=1;
+}
+function alphabetTypographyHeadline(s){
+  return s.mode==="Typography Only"&&s.textMode==="Custom exact"&&s.alphabetHeadline===s.exact.trim()&&validAlphabetDraft(s.alphabetHeadline);
+}
 function validateGreekSelection(s,text){
+  if(alphabetTypographyHeadline(s))return "";
   const selected=selectedOrgs(s);
   // A Greek look-alike must be its own token, not part of a name such as MAKAYLA.
   const words=new Set(text.match(/[\p{L}\p{M}]+/gu)||[]);
@@ -3423,7 +3454,9 @@ function compose(s,r={}){
         "that do not replace the organization's colors."))+
       (motifs.length?" Selected motifs: "+motifs.join(", ")+".":""),
     text?"EXACT WORDING — Render this exact, case-sensitive headline text:\n"+text+
-      "\nHeadline Greek lockups: "+count+". "+
+      (alphabetTypographyHeadline(s)?
+        "\nUse only the exact Greek letters and any year shown above as the display lettering. The selected organization supplies the palette; do not add its name or substitute or append its letter set. ":
+        "\nHeadline Greek lockups: "+count+". ")+
       (wearsGreek(s)?wardrobeMarks:"No wardrobe lettering.")+" No additional words or dates.":
       wearsGreek(s)?"EXACT WORDING — No separate headline or background lettering. "+wardrobeMarks+
         " No additional words or dates.":
@@ -3944,6 +3977,7 @@ function makeCards(base,r={},n=5,prior=[],preferStyle){
   }
   return {picked,totals};
 }
+let applyQueuedAlphabet=()=> "";
 function generate(){
   const reject=message=>{
     cards=[];
@@ -3951,6 +3985,8 @@ function generate(){
     status(message);
   };
   if(starter){reject("Choose an organization, occasion, and design mode first.");return}
+  const alphabetIssue=applyQueuedAlphabet();
+  if(alphabetIssue){reject(alphabetIssue);return}
   const r=refsFor(state), err=validate(state,r);
   if(err){reject(err);return}
   const {picked}=makeCards(state,r,state.variationCount);
@@ -4314,6 +4350,94 @@ for(const [quick,regular] of [["topSurprise","surprise"],["topReset","reset"]]){
     $("topActionStatus").textContent=$("status").textContent;
   };
 }
+(()=>{
+  const opener=$("openGreekAlphabet"),panel=$("greekAlphabetPicker"),select=$("greekAlphabetSelect"),
+    draft=$("greekAlphabetText"),add=$("greekAlphabetAdd"),note=$("greekAlphabetStatus");
+  let pending=false, previousHeadline=null;
+  if(alphabetTypographyHeadline(state))draft.value=state.exact;
+  function clearDraft(){pending=false;select.value="";draft.value="";add.disabled=true;note.textContent="";}
+  function applyTypography(value){
+    if(!alphabetTypographyHeadline(state)){
+      previousHeadline={textMode:state.textMode,exact:state.exact,includeYear:state.includeYear};
+    }
+    state.textMode="Custom exact";state.exact=value;
+    if(/\b\d{4}\b/u.test(value))state.includeYear=false;
+    state.alphabetHeadline=value;pending=false;
+    persist();renderForm();
+    note.textContent="Typography headline: "+value;
+  }
+  function queueTypography(){
+    pending=true;
+    if(!starter&&state.mode==="Typography Only"&&validAlphabetDraft(draft.value.trim()))
+      applyTypography(draft.value.trim());
+    else note.textContent="Letters: "+draft.value;
+  }
+  applyQueuedAlphabet=()=>{
+    if(!pending||state.mode!=="Typography Only")return "";
+    const value=draft.value.trim();
+    if(!validAlphabetDraft(value))return "Finish entering your Greek letters and optional four-digit year, or click Clear letters.";
+    applyTypography(value);return "";
+  };
+  opener.onclick=()=>{
+    panel.hidden=!panel.hidden;
+    opener.setAttribute("aria-expanded",String(!panel.hidden));
+    if(!panel.hidden)select.focus();
+  };
+  select.onchange=()=>{add.disabled=!select.value};
+  add.onclick=()=>{
+    if(!select.value)return;
+    if(draft.value.length>=60){note.textContent="Use up to 60 characters.";return}
+    draft.value+=/\d$/.test(draft.value)?" "+select.value:select.value;
+    select.value="";add.disabled=true;
+    queueTypography();select.focus();
+  };
+  draft.oninput=()=>{
+    pending=Boolean(draft.value.trim());
+    note.textContent="";
+  };
+  draft.onchange=()=>{if(draft.value.trim())queueTypography()};
+  $("greekAlphabetClear").onclick=()=>{
+    clearDraft();
+    if(alphabetTypographyHeadline(state)){
+      Object.assign(state,previousHeadline||{textMode:"Greek only",exact:"",includeYear:false});
+      delete state.alphabetHeadline;
+      previousHeadline=null;persist();renderForm();
+    }
+    select.focus();
+  };
+  function readGreek(){
+    const value=draft.value.trim();
+    if(!validAlphabetDraft(value)){
+      note.textContent="Choose or paste Greek letters and, optionally, a four-digit year. Use a space before the year.";
+      return "";
+    }
+    return value;
+  }
+  $("greekAlphabetCopy").onclick=async()=>{
+    const value=readGreek();if(!value)return;
+    try{await navigator.clipboard.writeText(value);note.textContent="Greek letters copied."}
+    catch{draft.focus();draft.select();note.textContent="Letters selected. Press Ctrl+C or Command+C to copy."}
+  };
+  $("greekAlphabetUse").onclick=()=>{
+    const value=readGreek();if(!value)return;
+    if(starter){note.textContent="Finish Project setup first. Your letters will stay right here.";return}
+    if(isOrnament(state)||isHandSculpture(state)){
+      note.textContent="This applies to the main generator headline only. You can still copy the letters.";
+      return;
+    }
+    if(state.mode==="Typography Only"){applyTypography(value);return}
+    const issue=validateGreekSelection(state,value);
+    if(issue){note.textContent=issue;return}
+    pending=false;delete state.alphabetHeadline;
+    state.textMode="Custom exact";state.exact=value;
+    if(/\b\d{4}\b/u.test(value))state.includeYear=false;
+    persist();renderForm();
+    note.textContent="Headline set to "+value+". Use your existing letter styles and finishes in Words, letters & colors.";
+  };
+  $("reset").addEventListener("click",()=>{
+    clearDraft();previousHeadline=null;panel.hidden=true;opener.setAttribute("aria-expanded","false");
+  });
+})();
 $("loadPreset").onclick=()=>{
   if(!readyLook){status("Choose a ready-made look first.");return}
   apply({...DEFAULTS,...SAMPLES[readyLook]}, {}, true);
