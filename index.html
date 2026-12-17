@@ -285,7 +285,7 @@ main{max-width:1040px;padding:1.1rem clamp(.75rem,3vw,2rem) 2.5rem}
 :root[data-ui-theme=night] .stg-display select{background:#362940;color:#fcf0fb}
 :root[data-ui-theme=night] .stg-beacons-link{color:#f6d2ed}
 :root[data-ui-theme=night] :is(#projectSetup,#designSection,#choiceReview,#makePrompts,#results,#promptHistory,#savedLooksPanel){
-  background:#231e29;border-color:#66556e;border-left-color:var(--section)}
+  --surface:#2d2734;background:#231e29;border-color:#66556e;border-left-color:var(--section)}
 :root[data-ui-theme=night] .main-step .kicker{color:#e6bcdf}
 :root[data-ui-theme=night] #projectSetup .identity{background:#362941}
 :root[data-ui-theme=night] :is(#designSection>details,#advanced>details){
@@ -349,6 +349,19 @@ main{max-width:1040px;padding:1.1rem clamp(.75rem,3vw,2rem) 2.5rem}
 #greekAlphabetSelect,#greekAlphabetSelect option{background-color:#e6f0e9;color:#214c3a}
 #greekAlphabetSelect:is(:hover,:focus,:active){background-color:#d8ebdd;color:#214c3a;border-color:#146047}
 
+
+/* Night contrast: pair control text and surfaces across nested pickers and history. */
+:root[data-ui-theme=night] :is(.card textarea,.field textarea,.field select,.field input:not([type=checkbox]),#orgSearch,#presetName){
+  border-color:#82758a}
+:root[data-ui-theme=night] :is(input,textarea)::placeholder{color:#bcb4c1;opacity:1}
+:root[data-ui-theme=night] select option{background:#16191f;color:var(--ink)}
+:root[data-ui-theme=night] #greekAlphabetSelect option{background:#16191f;color:var(--ink)}
+:root[data-ui-theme=night] :is(.field input,.field select):disabled{color:var(--muted);opacity:1}
+:root[data-ui-theme=night] button:disabled:not(.action){color:var(--muted);opacity:1}
+:root[data-ui-theme=night] .action:disabled:not(#greekAlphabetPicker button){
+  background:#30363d;color:var(--muted);border-color:#79818d;opacity:1}
+:root[data-ui-theme=night] .stg-beacons-link:is(:hover,:focus-visible){
+  background:#5d3855;color:#fff0fa;border-color:#ce88a9}
 </style>
 </head>
 <body>
